@@ -24,19 +24,19 @@ const fontBangla = Noto_Sans_Bengali({
 })
 
 export const metadata: Metadata = {
-  title: "Auberge — Hotel ERP, CRM & Omnichannel AI",
+  title: "UVTR Hotel ERP Demo — Hotel ERP, CRM & Omnichannel AI",
   description:
-    "A multi-property hotel operating system: front desk, revenue, CRM, omnichannel inbox and an AI that answers the phone. A product of UVTR Infotech.",
-  applicationName: "Auberge",
-  authors: [{ name: "UVTR Infotech", url: "https://uvtrinfotech.com/" }],
-  creator: "UVTR Infotech",
-  publisher: "UVTR Infotech",
+    "Interactive demo of a multi-property hotel operating system: front desk, revenue, CRM, omnichannel inbox and an AI that answers the phone, with made-up data. A product of UVTR InfoTech Ltd.",
+  applicationName: "UVTR Hotel ERP Demo",
+  authors: [{ name: "UVTR InfoTech Ltd.", url: "https://uvtrinfotech.com/" }],
+  creator: "UVTR InfoTech Ltd.",
+  publisher: "UVTR InfoTech Ltd.",
 }
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fcfcfd" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+    { media: "(prefers-color-scheme: light)", color: "#f2f4f7" },
+    { media: "(prefers-color-scheme: dark)", color: "#0d0f18" },
   ],
 }
 

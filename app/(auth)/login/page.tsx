@@ -12,7 +12,7 @@ import { useLocale } from "@/lib/i18n/provider"
 export default function LoginPage() {
   const { t } = useLocale()
   const router = useRouter()
-  const [email, setEmail] = React.useState("adib@auberge.app")
+  const [email, setEmail] = React.useState("adib@uvtr-hotel.demo")
   const [password, setPassword] = React.useState("demo-password")
   const [show, setShow] = React.useState(false)
   const [busy, setBusy] = React.useState(false)
@@ -30,7 +30,7 @@ export default function LoginPage() {
       transition={{ duration: 0.3 }}
       className="w-full max-w-[340px]"
     >
-      <h1 className="text-xl font-medium tracking-tight">
+      <h1 className="text-2xl font-semibold tracking-tight">
         {t("auth.signInTitle")}
       </h1>
       <p className="mt-1 text-[0.6875rem] text-muted-foreground">

@@ -216,7 +216,7 @@ export function NewStaffButton() {
     if (values.email && !isEmail(values.email)) {
       errors.email = t("share.emailInvalid")
     }
-    const email = values.email || slugEmail(values.name, "auberge.app")
+    const email = values.email || slugEmail(values.name, "uvtr-hotel.demo")
     if (
       email &&
       data.staff.some((m) => m.email.toLowerCase() === email.toLowerCase())
@@ -237,7 +237,7 @@ export function NewStaffButton() {
       shift: values.shift as ShiftId,
       phone: values.phone,
       // A name in Bengali script has no Latin letters to build an address from.
-      email: email.startsWith("@") ? `${id}@auberge.app` : email,
+      email: email.startsWith("@") ? `${id}@uvtr-hotel.demo` : email,
       joinedAt: isoDay(demoToday()),
       salary: Math.round(salary),
       avatarSeed: `${values.name}-${id}`,

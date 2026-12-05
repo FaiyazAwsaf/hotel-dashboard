@@ -12,7 +12,7 @@ import { useLocale } from "@/lib/i18n/provider"
 const FIELDS = [
   { id: "hotel", labelKey: "settings.propertyName", value: "Sarina Residency" },
   { id: "name", labelKey: "common.name", value: "Adib Mohsin" },
-  { id: "email", labelKey: "auth.emailLabel", value: "adib@auberge.app" },
+  { id: "email", labelKey: "auth.emailLabel", value: "adib@uvtr-hotel.demo" },
   {
     id: "password",
     labelKey: "auth.passwordLabel",

@@ -298,7 +298,7 @@ export function DataTable<T>({
             {table.getHeaderGroups().map((headerGroup) => (
               <tr key={headerGroup.id}>
                 {selectable ? (
-                  <th className="w-8 border-b border-[var(--hairline)] bg-surface/95 px-3 py-2 backdrop-blur-xl">
+                  <th className="w-8 border-b border-[var(--hairline)] bg-surface-raised px-3 py-2">
                     <Checkbox
                       checked={table.getIsAllPageRowsSelected()}
                       indeterminate={table.getIsSomePageRowsSelected()}
@@ -322,7 +322,7 @@ export function DataTable<T>({
                           : undefined
                       }
                       className={cn(
-                        "border-b border-[var(--hairline)] bg-surface/95 px-3 py-2 text-[0.625rem] font-medium tracking-wide whitespace-nowrap text-muted-foreground uppercase backdrop-blur-xl",
+                        "border-b border-[var(--hairline)] bg-surface-raised px-3 py-2 text-[0.625rem] font-semibold tracking-wide whitespace-nowrap text-secondary-foreground uppercase",
                         align === "right" ? "text-right" : "text-left",
                         sortable &&
                           "cursor-pointer select-none hover:text-foreground"

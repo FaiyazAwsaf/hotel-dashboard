@@ -45,7 +45,7 @@ export default function VerifyOtpPage() {
         {t("auth.otpTitle")}
       </h1>
       <p className="mt-1 text-[0.6875rem] text-muted-foreground">
-        {t("auth.otpSubtitle", { email: "adib@auberge.app" })}
+        {t("auth.otpSubtitle", { email: "adib@uvtr-hotel.demo" })}
       </p>
 
       <div className="mt-5 flex gap-2">

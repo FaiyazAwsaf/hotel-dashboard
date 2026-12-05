@@ -17,6 +17,7 @@ import { useTheme } from "next-themes"
 import { useMounted } from "@/hooks/use-mounted"
 
 import { ScrollFade } from "@/components/motion/scroll-fade"
+import { BrandLockup } from "@/components/shell/brand"
 import { TenantSwitcher } from "@/components/shell/tenant-switcher"
 import { cn } from "@/lib/utils"
 import { useDataset } from "@/lib/data"
@@ -86,7 +87,16 @@ export function AppSidebar() {
       transition={{ type: "spring", stiffness: 420, damping: 40 }}
       className="relative z-30 flex h-svh shrink-0 flex-col border-r border-sidebar-border bg-sidebar"
     >
-      <div className="flex items-center gap-1 p-2">
+      <div
+        className={cn(
+          "flex h-11 shrink-0 items-center px-3",
+          collapsed && "justify-center px-0"
+        )}
+      >
+        <BrandLockup compact={collapsed} small />
+      </div>
+
+      <div className="flex items-center gap-1 p-2 pt-0">
         <div className="min-w-0 flex-1">
           <TenantSwitcher collapsed={collapsed} />
         </div>

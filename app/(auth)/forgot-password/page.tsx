@@ -40,7 +40,7 @@ export default function ForgotPasswordPage() {
         <span className="micro">{t("auth.emailLabel")}</span>
         <input
           type="email"
-          defaultValue="adib@auberge.app"
+          defaultValue="adib@uvtr-hotel.demo"
           className="h-8 rounded-md border border-border bg-card px-2.5 text-xs outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
         />
       </label>

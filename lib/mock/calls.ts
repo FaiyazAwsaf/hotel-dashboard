@@ -21,8 +21,8 @@ const BANGLA_BOOKING_CALL: ScriptTurn[] = [
     speaker: "ai",
     gapMs: 600,
     text: {
-      bn: "আসসালামু আলাইকুম, সারিনা রেসিডেন্সিতে আপনাকে স্বাগতম। আমি অবার্জ, আপনার এআই কনসিয়ার্জ। কীভাবে সাহায্য করতে পারি?",
-      en: "Assalamu alaikum, welcome to Sarina Residency. I'm Auberge, your AI concierge. How can I help?",
+      bn: "আসসালামু আলাইকুম, সারিনা রেসিডেন্সিতে আপনাকে স্বাগতম। আমি হোটেলের এআই কনসিয়ার্জ। কীভাবে সাহায্য করতে পারি?",
+      en: "Assalamu alaikum, welcome to Sarina Residency. I'm the hotel's AI concierge. How can I help?",
     },
   },
   {
@@ -117,8 +117,8 @@ const ENGLISH_ENQUIRY_CALL: ScriptTurn[] = [
     speaker: "ai",
     gapMs: 600,
     text: {
-      en: "Good evening, thank you for calling. This is Auberge, the AI concierge. How may I help?",
-      bn: "শুভ সন্ধ্যা, কল করার জন্য ধন্যবাদ। আমি অবার্জ, এআই কনসিয়ার্জ। কীভাবে সাহায্য করতে পারি?",
+      en: "Good evening, thank you for calling. This is the hotel's AI concierge. How may I help?",
+      bn: "শুভ সন্ধ্যা, কল করার জন্য ধন্যবাদ। আমি হোটেলের এআই কনসিয়ার্জ। কীভাবে সাহায্য করতে পারি?",
     },
   },
   {

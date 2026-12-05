@@ -391,7 +391,7 @@ function buildStaff(rng: Rng, tenant: Tenant, count: number): StaffMember[] {
         ["night", 20],
       ]),
       phone: bdPhone(rng),
-      email: slugEmail(name.en, "auberge.app"),
+      email: slugEmail(name.en, "uvtr-hotel.demo"),
       joinedAt: isoDay(addDays(today, -rng.int(40, 2400))),
       salary: money(tenant, rng.int(220, 1800)),
       avatarSeed: `${name.en}-s${i}`,

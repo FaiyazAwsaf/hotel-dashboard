@@ -53,6 +53,9 @@
   --color-background: var(--background);
   --color-surface: var(--surface);
   --color-surface-raised: var(--surface-raised);
+  --color-zest: var(--zest);
+  --color-zest-foreground: var(--zest-foreground);
+  --shadow-card: var(--card-shadow);
 
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
@@ -64,156 +67,167 @@
 }
 
 /* ---------------------------------------------------------------- *
- * LIGHT — the primary design target. Clean, near-white, blue accent.
+ * LIGHT — the UVTR ERP demo look: cool grey page, white hairline
+ * cards with a soft shadow, cobalt accent.
  * ---------------------------------------------------------------- */
 :root {
-  --radius: 0.625rem;
+  --radius: 0.75rem;
 
-  --background: oklch(0.987 0.002 262);
-  --foreground: oklch(0.19 0.012 262);
+  --background: #f2f4f7;
+  --foreground: #0f1217;
 
-  --surface: oklch(0.975 0.003 262);
-  --surface-raised: oklch(0.962 0.004 262);
+  --surface: #f8f9fb;
+  --surface-raised: #eef0f3;
 
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.19 0.012 262);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.19 0.012 262);
+  --card: #ffffff;
+  --card-foreground: #0f1217;
+  --popover: #ffffff;
+  --popover-foreground: #0f1217;
+  --card-shadow: 0 1px 2px rgb(17 22 31 / 5%), 0 1px 3px rgb(17 22 31 / 4%);
 
-  --primary: oklch(0.545 0.212 262);
-  --primary-foreground: oklch(0.99 0 0);
+  --primary: #2164e9;
+  --primary-foreground: #ffffff;
 
-  --secondary: oklch(0.962 0.004 262);
-  --secondary-foreground: oklch(0.26 0.014 262);
+  --secondary: #f3f4f6;
+  --secondary-foreground: #252a32;
 
-  --muted: oklch(0.966 0.003 262);
-  --muted-foreground: oklch(0.525 0.017 262);
+  --muted: #f3f4f6;
+  --muted-foreground: #4a505a;
 
-  --accent: oklch(0.955 0.012 262);
-  --accent-foreground: oklch(0.36 0.09 262);
+  --accent: #ecf0f8;
+  --accent-foreground: #1a52c4;
 
-  --destructive: oklch(0.585 0.22 25);
-  --success: oklch(0.6 0.15 152);
-  --warning: oklch(0.72 0.15 75);
-  --info: oklch(0.6 0.14 232);
+  --destructive: #cf2f3b;
+  --success: #3b9558;
+  --warning: #f2b248;
+  --info: #3d86ff;
 
-  --border: oklch(0.2 0.02 262 / 9%);
-  --hairline: oklch(0.2 0.02 262 / 7%);
-  --input: oklch(0.2 0.02 262 / 9%);
-  --ring: oklch(0.545 0.212 262);
+  --border: rgb(17 22 31 / 10%);
+  --hairline: rgb(17 22 31 / 7%);
+  --input: rgb(17 22 31 / 14%);
+  --ring: #2164e9;
 
-  --chart-1: oklch(0.565 0.2 262);
-  --chart-2: oklch(0.66 0.125 196);
-  --chart-3: oklch(0.575 0.2 300);
-  --chart-4: oklch(0.755 0.145 75);
-  --chart-5: oklch(0.625 0.2 16);
-  --chart-6: oklch(0.645 0.155 152);
-  --chart-7: oklch(0.615 0.215 340);
-  --chart-8: oklch(0.6 0.03 262);
+  --chart-1: #2164e9;
+  --chart-2: #4ca868;
+  --chart-3: #f2b248;
+  --chart-4: #7a4fd8;
+  --chart-5: #ea5e68;
+  --chart-6: #14a3b8;
+  --chart-7: #e0679e;
+  --chart-8: #8a9099;
 
-  --sidebar: oklch(0.975 0.003 262);
-  --sidebar-foreground: oklch(0.19 0.012 262);
-  --sidebar-primary: oklch(0.545 0.212 262);
-  --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-accent: oklch(0.93 0.008 262);
-  --sidebar-accent-foreground: oklch(0.19 0.012 262);
-  --sidebar-border: oklch(0.2 0.02 262 / 8%);
-  --sidebar-ring: oklch(0.545 0.212 262);
+  --sidebar: #f8f9fb;
+  --sidebar-foreground: #2c313a;
+  --sidebar-primary: #2164e9;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e5e8ed;
+  --sidebar-accent-foreground: #0b0d11;
+  --sidebar-border: rgb(17 22 31 / 10%);
+  --sidebar-ring: #2164e9;
+
+  /* Brand extras: the lime "Demo environment" badge and the sky gradient */
+  --zest: #d9f372;
+  --zest-foreground: #0d0f18;
+  --sky: linear-gradient(135deg, #0156f7 0%, #3d86ff 48%, #9cc4ff 100%);
 
   /* Categorical hue anchors — drive .tag-* and room-type swatches */
-  --hue-blue: oklch(0.55 0.2 262);
-  --hue-teal: oklch(0.6 0.12 196);
-  --hue-green: oklch(0.58 0.15 152);
-  --hue-purple: oklch(0.55 0.2 300);
-  --hue-magenta: oklch(0.58 0.21 340);
-  --hue-amber: oklch(0.66 0.15 70);
-  --hue-rose: oklch(0.58 0.2 16);
-  --hue-slate: oklch(0.5 0.025 262);
+  --hue-blue: #2164e9;
+  --hue-teal: #14a3b8;
+  --hue-green: #4ca868;
+  --hue-purple: #6a55d8;
+  --hue-magenta: #d9508f;
+  --hue-amber: #e9a630;
+  --hue-rose: #ea5e68;
+  --hue-slate: #6b7080;
 
-  --tag-bg-mix: 11%;
-  --tag-border-mix: 22%;
-  --tag-fg: var(--tag);
+  /* Status pills: a soft tint of the hue with dark text in the same hue */
+  --tag-bg-mix: 14%;
+  --tag-border-mix: 0%;
+  --tag-fg: color-mix(in oklch, var(--tag) 62%, #05070a);
 
   /* Interface scale. Everything sizes in rem, so raising the root font size
      grows type, spacing, controls and icons together rather than only the
      text — front-desk staff on ageing monitors need the whole UI bigger. */
   --ui-scale: 1;
 
-  --scrubber: oklch(0.545 0.212 262);
-  --glass: oklch(1 0 0 / 72%);
+  --scrubber: #2164e9;
+  --glass: rgb(242 244 247 / 88%);
 }
 
 /* ---------------------------------------------------------------- *
- * DARK — AMOLED stepping: #0a0a0a → #121212 → #1c1c1c → #2a2a2a
+ * DARK — the UVTR navy-tinted dark: #0d0f18 page, #161a26 cards
  * ---------------------------------------------------------------- */
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.965 0 0);
+  --background: #0d0f18;
+  --foreground: #f1f3f7;
 
-  --surface: oklch(0.162 0 0);
-  --surface-raised: oklch(0.198 0 0);
+  --surface: #12151f;
+  --surface-raised: #1b2030;
 
-  --card: oklch(0.182 0 0);
-  --card-foreground: oklch(0.965 0 0);
-  --popover: oklch(0.225 0 0);
-  --popover-foreground: oklch(0.965 0 0);
+  --card: #161a26;
+  --card-foreground: #f1f3f7;
+  --popover: #1d2130;
+  --popover-foreground: #f1f3f7;
+  --card-shadow: none;
 
-  /* Deepened slightly against the light-mode blue so white text and icons
-     stay legible on every filled surface. */
-  --primary: oklch(0.58 0.21 260);
-  --primary-foreground: oklch(0.99 0 0);
+  /* Lifted from the light-mode cobalt so it reads on the navy surfaces */
+  --primary: #3d78f0;
+  --primary-foreground: #ffffff;
 
-  --secondary: oklch(0.275 0 0);
-  --secondary-foreground: oklch(0.965 0 0);
+  --secondary: #1b2030;
+  --secondary-foreground: #f1f3f7;
 
-  --muted: oklch(0.248 0 0);
-  --muted-foreground: oklch(0.655 0 0);
+  --muted: #1b2030;
+  --muted-foreground: #949baa;
 
-  --accent: oklch(0.275 0.02 259);
-  --accent-foreground: oklch(0.93 0.03 259);
+  --accent: #18264a;
+  --accent-foreground: #9cc4ff;
 
-  --destructive: oklch(0.68 0.19 22);
-  --success: oklch(0.72 0.16 155);
-  --warning: oklch(0.8 0.15 78);
-  --info: oklch(0.7 0.13 232);
+  --destructive: #ea5e68;
+  --success: #4ca868;
+  --warning: #f2b248;
+  --info: #5b9bff;
 
-  --border: oklch(1 0 0 / 8%);
-  --hairline: oklch(1 0 0 / 6%);
-  --input: oklch(1 0 0 / 10%);
-  --ring: oklch(0.62 0.2 260);
+  --border: rgb(255 255 255 / 8%);
+  --hairline: rgb(255 255 255 / 6%);
+  --input: rgb(255 255 255 / 11%);
+  --ring: #4d86f5;
 
-  --chart-1: oklch(0.66 0.185 259);
-  --chart-2: oklch(0.75 0.115 196);
-  --chart-3: oklch(0.68 0.185 300);
-  --chart-4: oklch(0.82 0.14 78);
-  --chart-5: oklch(0.7 0.19 18);
-  --chart-6: oklch(0.73 0.15 155);
-  --chart-7: oklch(0.7 0.2 340);
-  --chart-8: oklch(0.68 0.028 259);
+  --chart-1: #4d86f5;
+  --chart-2: #5cbb78;
+  --chart-3: #f2b248;
+  --chart-4: #9478e8;
+  --chart-5: #f07780;
+  --chart-6: #2fbad0;
+  --chart-7: #ea80b0;
+  --chart-8: #9aa1ae;
 
-  --sidebar: oklch(0.162 0 0);
-  --sidebar-foreground: oklch(0.965 0 0);
-  --sidebar-primary: oklch(0.58 0.21 260);
-  --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-accent: oklch(0.255 0 0);
-  --sidebar-accent-foreground: oklch(0.965 0 0);
-  --sidebar-border: oklch(1 0 0 / 7%);
-  --sidebar-ring: oklch(0.62 0.2 260);
+  --sidebar: #12151f;
+  --sidebar-foreground: #9aa1ae;
+  --sidebar-primary: #3d78f0;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #232838;
+  --sidebar-accent-foreground: #f1f3f7;
+  --sidebar-border: rgb(255 255 255 / 7%);
+  --sidebar-ring: #4d86f5;
 
-  --hue-blue: oklch(0.68 0.18 259);
-  --hue-teal: oklch(0.76 0.115 196);
-  --hue-green: oklch(0.74 0.145 155);
-  --hue-purple: oklch(0.7 0.18 300);
-  --hue-magenta: oklch(0.72 0.19 340);
-  --hue-amber: oklch(0.8 0.14 74);
-  --hue-rose: oklch(0.72 0.18 18);
-  --hue-slate: oklch(0.7 0.02 259);
+  --zest-foreground: #0d0f18;
 
-  --tag-bg-mix: 16%;
-  --tag-border-mix: 28%;
+  --hue-blue: #6a9cff;
+  --hue-teal: #3fc4d8;
+  --hue-green: #6cc488;
+  --hue-purple: #a08ef0;
+  --hue-magenta: #ec86b6;
+  --hue-amber: #f2c060;
+  --hue-rose: #f28890;
+  --hue-slate: #9aa1ae;
 
-  --scrubber: oklch(0.66 0.19 259);
-  --glass: oklch(0.182 0 0 / 72%);
+  --tag-bg-mix: 18%;
+  --tag-border-mix: 0%;
+  --tag-fg: var(--tag);
+
+  --scrubber: #4d86f5;
+  --glass: rgb(13 15 24 / 85%);
 }
 
 @layer base {
@@ -255,7 +269,8 @@
 }
 
 @layer components {
-  /* Hue-coded tag pill — crm.jpg's Segment & Stage column */
+  /* Hue-coded status pill, as in the UVTR ERP demo: a soft tint, no
+     visible border, dark text in the same hue */
   .tag {
     --tag: var(--hue-slate);
     display: inline-flex;
@@ -266,12 +281,23 @@
       color-mix(in oklch, var(--tag) var(--tag-border-mix), transparent);
     background: color-mix(in oklch, var(--tag) var(--tag-bg-mix), transparent);
     color: var(--tag-fg);
-    padding: 0 0.4375rem;
-    height: 1.125rem;
-    font-size: 0.625rem;
+    padding: 0 0.5rem;
+    height: 1.25rem;
+    font-size: 0.6875rem;
     font-weight: 500;
     line-height: 1;
     white-space: nowrap;
+  }
+
+  /* Cards stand off the grey page with a soft shadow (none in dark mode) */
+  [data-slot="panel"],
+  [data-slot="card"] {
+    box-shadow: var(--card-shadow);
+  }
+
+  /* The brand's sky gradient (sign-in hero) */
+  .bg-sky {
+    background: var(--sky);
   }
   .tag-blue {
     --tag: var(--hue-blue);

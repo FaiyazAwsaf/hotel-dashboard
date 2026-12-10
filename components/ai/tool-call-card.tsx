@@ -61,14 +61,14 @@ export function ToolCallCard({
           )}
         </span>
         <Terminal className="size-3 shrink-0 text-muted-foreground" />
-        <span className="truncate font-mono text-[0.625rem]">{tool.name}</span>
+        <span className="truncate font-mono text-[0.6875rem]">{tool.name}</span>
         <span className="ml-auto flex shrink-0 items-center gap-1.5">
           {tool.rows ? (
-            <span className="nums text-[0.625rem] text-muted-foreground">
+            <span className="nums text-[0.6875rem] text-muted-foreground">
               {num(tool.rows)} rows
             </span>
           ) : null}
-          <span className="nums rounded-full bg-muted px-1.5 text-[0.625rem] text-muted-foreground">
+          <span className="nums rounded-full bg-muted px-1.5 text-[0.6875rem] text-muted-foreground">
             {t("ai.latency", { ms: num(tool.latencyMs) })}
           </span>
           <motion.span animate={{ rotate: open ? 0 : -90 }}>
@@ -86,7 +86,7 @@ export function ToolCallCard({
             transition={{ duration: 0.22, ease: "easeInOut" }}
             className="overflow-hidden"
           >
-            <div className="border-t border-[var(--hairline)] px-2.5 py-1.5 font-mono text-[0.625rem] text-muted-foreground">
+            <div className="border-t border-[var(--hairline)] px-2.5 py-1.5 font-mono text-[0.6875rem] text-muted-foreground">
               {tool.args[locale]}
             </div>
             {running ? (
@@ -226,7 +226,7 @@ function ToolResult({ tool }: { tool: ToolCall }) {
         <StatusTag hue="green">
           +{num(tool.render.delta, { maximumFractionDigits: 1 })}%
         </StatusTag>
-        <span className="text-[0.625rem] text-muted-foreground">
+        <span className="text-[0.6875rem] text-muted-foreground">
           {t("common.vsLastPeriod")}
         </span>
       </div>
@@ -249,16 +249,16 @@ function ToolResult({ tool }: { tool: ToolCall }) {
             key={room.id}
             className="flex items-center gap-2 rounded-md bg-card px-2 py-1.5 ring-1 ring-foreground/[0.06]"
           >
-            <span className="nums text-[0.6875rem] font-medium">
+            <span className="nums text-[0.78125rem] font-medium">
               {num(Number(room.number), { useGrouping: false })}
             </span>
-            <span className="text-[0.625rem] text-muted-foreground">
+            <span className="text-[0.6875rem] text-muted-foreground">
               {t(`rooms.types.${room.typeId}` as never)}
             </span>
-            <span className="text-[0.625rem] text-muted-foreground">
+            <span className="text-[0.6875rem] text-muted-foreground">
               · {room.view[locale]}
             </span>
-            <span className="nums ml-auto text-[0.6875rem] font-medium">
+            <span className="nums ml-auto text-[0.78125rem] font-medium">
               {money.format((typeRate.get(room.typeId) ?? 0) * nights)}
             </span>
           </div>
@@ -283,7 +283,7 @@ function ToolResult({ tool }: { tool: ToolCall }) {
 
   return (
     <div className="overflow-hidden rounded-md ring-1 ring-foreground/[0.06]">
-      <table className="w-full text-[0.625rem]">
+      <table className="w-full text-[0.6875rem]">
         <thead>
           <tr className="bg-muted/60">
             {columns.map((column, i) => (
@@ -338,7 +338,7 @@ export function MiniTooltip({
   const { num } = useLocale()
   if (!active || !payload?.length) return null
   return (
-    <div className="rounded-md bg-popover px-2 py-1 text-[0.625rem] shadow-md ring-1 ring-foreground/10">
+    <div className="rounded-md bg-popover px-2 py-1 text-[0.6875rem] shadow-md ring-1 ring-foreground/10">
       <div className="text-muted-foreground">{label}</div>
       {payload.map((entry, i) => (
         <div

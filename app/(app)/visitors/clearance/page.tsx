@@ -83,8 +83,18 @@ export default function ClearancePage() {
       (visitor) => isEscalated(visitor.clearance) && !visitor.checkedOutAt
     ).length
     return [
-      { id: "vip", label: t("vms.clearance.vip"), value: count("vip"), color: CHART_COLORS[3] },
-      { id: "cip", label: t("vms.clearance.cip"), value: count("cip"), color: CHART_COLORS[2] },
+      {
+        id: "vip",
+        label: t("vms.clearance.vip"),
+        value: count("vip"),
+        color: CHART_COLORS[3],
+      },
+      {
+        id: "cip",
+        label: t("vms.clearance.cip"),
+        value: count("cip"),
+        color: CHART_COLORS[2],
+      },
       {
         id: "restricted",
         label: t("vms.clearance.restricted"),
@@ -125,7 +135,7 @@ export default function ClearancePage() {
 
         <div className="flex items-start gap-2 rounded-xl bg-surface px-3 py-2.5 ring-1 ring-foreground/[0.06]">
           <Info className="mt-0.5 size-3 shrink-0 text-muted-foreground" />
-          <p className="text-[0.6875rem] leading-relaxed text-muted-foreground">
+          <p className="text-[0.78125rem] leading-relaxed text-muted-foreground">
             {t("vms.clearance.cipNote")}
           </p>
         </div>
@@ -170,7 +180,7 @@ export default function ClearancePage() {
 
                     <span className="min-w-0 flex-1">
                       <span className="flex items-center gap-1.5">
-                        <span className="truncate text-[0.6875rem] font-medium">
+                        <span className="truncate text-[0.78125rem] font-medium">
                           {visitor.name[locale]}
                         </span>
                         <StatusTag hue={CLEARANCE_HUE[visitor.clearance]} dot>
@@ -182,12 +192,12 @@ export default function ClearancePage() {
                           </StatusTag>
                         ) : null}
                       </span>
-                      <span className="nums block truncate text-[0.625rem] text-muted-foreground">
+                      <span className="nums block truncate text-[0.6875rem] text-muted-foreground">
                         {visitor.company[locale]} · {visitor.badge}
                       </span>
                     </span>
 
-                    <span className="hidden w-28 shrink-0 truncate text-[0.625rem] text-muted-foreground sm:block">
+                    <span className="hidden w-28 shrink-0 truncate text-[0.6875rem] text-muted-foreground sm:block">
                       {host?.name[locale]}
                     </span>
 
@@ -197,7 +207,7 @@ export default function ClearancePage() {
                           {t("vms.overstay")}
                         </StatusTag>
                       ) : (
-                        <span className="nums text-[0.625rem] text-muted-foreground">
+                        <span className="nums text-[0.6875rem] text-muted-foreground">
                           {time(visitor.checkedInAt)}
                         </span>
                       )}
@@ -247,10 +257,10 @@ export default function ClearancePage() {
                       </span>
                     </span>
                     <div className="text-center">
-                      <div className="text-xs font-medium">
+                      <div className="text-[0.8125rem] font-medium">
                         {selected.name[locale]}
                       </div>
-                      <div className="text-[0.625rem] text-muted-foreground">
+                      <div className="text-[0.6875rem] text-muted-foreground">
                         {selected.company[locale]}
                       </div>
                     </div>
@@ -264,7 +274,10 @@ export default function ClearancePage() {
                       label={t("vms.idDocument")}
                       value={t(`vms.ids.${selected.idType}` as never)}
                     />
-                    <Tile label={t("vms.gate")} value={t(`vms.gates.${selected.gate}` as never)} />
+                    <Tile
+                      label={t("vms.gate")}
+                      value={t(`vms.gates.${selected.gate}` as never)}
+                    />
                     <Tile
                       label={t("visitors.checkedInAt")}
                       value={time(selected.checkedInAt)}
@@ -285,23 +298,25 @@ export default function ClearancePage() {
                     </div>
                     {CLEARANCE_PERKS[selected.clearance].length ? (
                       <div className="flex flex-col gap-1">
-                        {CLEARANCE_PERKS[selected.clearance].map((perk, index) => (
-                          <motion.div
-                            key={perk}
-                            initial={{ opacity: 0, x: 4 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ delay: index * 0.035 }}
-                            className="flex items-center gap-2 rounded-md bg-surface px-2 py-1.5"
-                          >
-                            <Check className="size-3 shrink-0 text-[var(--success)]" />
-                            <span className="truncate text-[0.6875rem]">
-                              {t(perk)}
-                            </span>
-                          </motion.div>
-                        ))}
+                        {CLEARANCE_PERKS[selected.clearance].map(
+                          (perk, index) => (
+                            <motion.div
+                              key={perk}
+                              initial={{ opacity: 0, x: 4 }}
+                              animate={{ opacity: 1, x: 0 }}
+                              transition={{ delay: index * 0.035 }}
+                              className="flex items-center gap-2 rounded-md bg-surface px-2 py-1.5"
+                            >
+                              <Check className="size-3 shrink-0 text-[var(--success)]" />
+                              <span className="truncate text-[0.78125rem]">
+                                {t(perk)}
+                              </span>
+                            </motion.div>
+                          )
+                        )}
                       </div>
                     ) : (
-                      <p className="rounded-md bg-surface px-2 py-2 text-[0.625rem] text-muted-foreground">
+                      <p className="rounded-md bg-surface px-2 py-2 text-[0.6875rem] text-muted-foreground">
                         {selected.clearance === "restricted"
                           ? t("vms.escortRequired")
                           : t("common.none")}
@@ -312,7 +327,7 @@ export default function ClearancePage() {
                   {selected.escortRequired ? (
                     <div className="mt-3 flex items-center gap-2 rounded-lg bg-[color-mix(in_oklch,var(--warning)_10%,transparent)] px-2.5 py-2">
                       <UserRoundCheck className="size-3 shrink-0 text-[var(--warning)]" />
-                      <span className="min-w-0 text-[0.625rem]">
+                      <span className="min-w-0 text-[0.6875rem]">
                         <span className="block truncate font-medium">
                           {t("vms.escortRequired")}
                         </span>
@@ -335,18 +350,20 @@ export default function ClearancePage() {
                     />
                     <Tile
                       label={t("vms.vehicles.bay")}
-                      value={selectedVehicle?.bay ?? t("vms.vehicles.unassigned")}
+                      value={
+                        selectedVehicle?.bay ?? t("vms.vehicles.unassigned")
+                      }
                       icon={<Car className="size-3" />}
                     />
                   </div>
 
                   <div className="mt-3 flex items-center gap-2 rounded-lg bg-surface px-2.5 py-2">
                     <BadgeCheck className="size-3 shrink-0 text-primary" />
-                    <span className="min-w-0 flex-1 truncate text-[0.625rem] text-muted-foreground">
+                    <span className="min-w-0 flex-1 truncate text-[0.6875rem] text-muted-foreground">
                       {t("vms.clearance.approvedBy")}{" "}
                       {lookups.staff.get(selected.hostStaffId)?.name[locale]}
                     </span>
-                    <span className="nums shrink-0 text-[0.625rem]">
+                    <span className="nums shrink-0 text-[0.6875rem]">
                       {duration(
                         dwellMinutes(
                           selected.checkedInAt,
@@ -381,7 +398,7 @@ function Tile({
         {icon}
         {label}
       </div>
-      <div className="nums mt-1 truncate text-[0.6875rem] font-medium">
+      <div className="nums mt-1 truncate text-[0.78125rem] font-medium">
         {value}
       </div>
     </div>

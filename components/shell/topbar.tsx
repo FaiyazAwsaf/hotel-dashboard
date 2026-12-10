@@ -69,7 +69,7 @@ export function Topbar() {
       data-slot="topbar"
       className="glass sticky top-0 z-20 flex h-11 shrink-0 items-center gap-2 border-b border-[var(--hairline)] px-4"
     >
-      <nav className="flex min-w-0 items-center gap-1 text-[0.6875rem] text-muted-foreground">
+      <nav className="flex min-w-0 items-center gap-1 text-[0.78125rem] text-muted-foreground">
         {crumbs.map((crumb, index) => (
           <React.Fragment key={index}>
             {index > 0 ? (
@@ -96,7 +96,7 @@ export function Topbar() {
               <Button variant="ghost" size="icon" className="relative">
                 <Bell />
                 {unread > 0 ? (
-                  <span className="nums absolute -top-0.5 -right-0.5 flex size-3.5 items-center justify-center rounded-full bg-primary text-[0.5rem] font-medium text-primary-foreground">
+                  <span className="nums absolute -top-0.5 -right-0.5 flex size-3.5 items-center justify-center rounded-full bg-primary text-[0.5625rem] font-medium text-primary-foreground">
                     {num(unread)}
                   </span>
                 ) : null}
@@ -105,12 +105,12 @@ export function Topbar() {
           />
           <PopoverContent align="end" className="w-[300px] gap-0 p-0">
             <div className="flex items-center justify-between px-3 pt-2.5 pb-2">
-              <span className="text-xs font-medium">
+              <span className="text-[0.8125rem] font-medium">
                 {t("shell.notifications")}
               </span>
               <button
                 onClick={() => setReadAll(true)}
-                className="text-[0.625rem] text-muted-foreground transition-colors hover:text-foreground"
+                className="text-[0.6875rem] text-muted-foreground transition-colors hover:text-foreground"
               >
                 {t("shell.markAllRead")}
               </button>
@@ -134,14 +134,14 @@ export function Topbar() {
                     )}
                   />
                   <div className="min-w-0 flex-1">
-                    <div className="truncate text-[0.6875rem] font-medium">
+                    <div className="truncate text-[0.78125rem] font-medium">
                       {item.title}
                     </div>
-                    <div className="truncate text-[0.625rem] text-muted-foreground">
+                    <div className="truncate text-[0.6875rem] text-muted-foreground">
                       {item.body}
                     </div>
                   </div>
-                  <span className="shrink-0 text-[0.625rem] whitespace-nowrap text-muted-foreground">
+                  <span className="shrink-0 text-[0.6875rem] whitespace-nowrap text-muted-foreground">
                     {relative(item.at)}
                   </span>
                 </motion.div>
@@ -153,7 +153,7 @@ export function Topbar() {
         <Button size="sm" variant="secondary" onClick={toggleCopilot}>
           <Sparkles />
           {t("nav.copilot")}
-          <kbd className="ml-0.5 rounded border border-border/70 px-1 text-[0.5625rem] opacity-70">
+          <kbd className="ml-0.5 rounded border border-border/70 px-1 text-[0.625rem] opacity-70">
             ⌘J
           </kbd>
         </Button>
@@ -169,8 +169,10 @@ export function Topbar() {
               <DropdownMenuLabel className="flex items-center gap-2">
                 <Avatar name="Adib Mohsin" seed="adib" size={24} />
                 <span className="min-w-0">
-                  <span className="block truncate text-xs">Adib Mohsin</span>
-                  <span className="block truncate text-[0.625rem] text-muted-foreground">
+                  <span className="block truncate text-[0.8125rem]">
+                    Adib Mohsin
+                  </span>
+                  <span className="block truncate text-[0.6875rem] text-muted-foreground">
                     General Manager
                   </span>
                 </span>

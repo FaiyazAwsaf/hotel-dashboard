@@ -153,12 +153,12 @@ export function SendSheet({
         )}
       </FormSheetField>
       {attachment ? (
-        <div className="flex items-center gap-2 rounded-lg bg-muted/60 px-3 py-2 text-[0.6875rem]">
+        <div className="flex items-center gap-2 rounded-lg bg-muted/60 px-3 py-2 text-[0.78125rem]">
           <Paperclip className="size-3.5 text-muted-foreground" />
           <span className="nums min-w-0 flex-1 truncate font-medium">
             {attachment}
           </span>
-          <span className="text-[0.625rem] text-muted-foreground">PDF</span>
+          <span className="text-[0.6875rem] text-muted-foreground">PDF</span>
         </div>
       ) : null}
     </FormSheet>

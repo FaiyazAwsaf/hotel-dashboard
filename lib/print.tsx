@@ -228,7 +228,7 @@ export function PrintDocument({
 
       <div className="flex-1">{children}</div>
 
-      <footer className="flex justify-between border-t border-neutral-300 pt-3 text-[0.625rem] text-neutral-500">
+      <footer className="flex justify-between border-t border-neutral-300 pt-3 text-[0.6875rem] text-neutral-500">
         <span>
           {t("brand.name")} · {t("brand.ownedBy")}
         </span>

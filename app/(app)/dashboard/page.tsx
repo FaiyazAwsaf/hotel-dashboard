@@ -215,7 +215,7 @@ export default function DashboardPage() {
                 transition={{ delay: index * 0.05 }}
                 className="min-w-0"
               >
-                <div className="text-[0.6875rem] text-muted-foreground">
+                <div className="text-[0.78125rem] text-muted-foreground">
                   {stream.label}
                 </div>
                 <div className="figure mt-0.5 truncate text-lg">
@@ -255,7 +255,7 @@ export default function DashboardPage() {
                         className="size-3"
                         style={{ color: HUE_VAR[item.hue] }}
                       />
-                      <span className="truncate text-[0.625rem] text-muted-foreground">
+                      <span className="truncate text-[0.6875rem] text-muted-foreground">
                         {item.label}
                       </span>
                       <ArrowRight className="ml-auto size-2.5 opacity-0 transition-opacity group-hover:opacity-60" />
@@ -312,10 +312,10 @@ export default function DashboardPage() {
                       />
                     ) : null}
                   </div>
-                  <h4 className="text-xs font-medium">
+                  <h4 className="text-[0.8125rem] font-medium">
                     {insight.title[locale]}
                   </h4>
-                  <p className="text-[0.6875rem] leading-relaxed text-muted-foreground">
+                  <p className="text-[0.78125rem] leading-relaxed text-muted-foreground">
                     <StreamingText
                       text={insight.body[locale]}
                       startDelay={400 + index * 900}
@@ -336,7 +336,7 @@ export default function DashboardPage() {
                     >
                       {insight.action[locale]}
                     </Button>
-                    <span className="nums text-[0.625rem] text-muted-foreground">
+                    <span className="nums text-[0.6875rem] text-muted-foreground">
                       {pct(insight.confidence * 100, 0)}{" "}
                       {t("inbox.confidence").toLowerCase()}
                     </span>
@@ -367,10 +367,10 @@ export default function DashboardPage() {
                 >
                   <Avatar name={item.guest} size={22} />
                   <div className="min-w-0 flex-1">
-                    <div className="truncate text-[0.6875rem] font-medium">
+                    <div className="truncate text-[0.78125rem] font-medium">
                       {item.guest}
                     </div>
-                    <div className="truncate text-[0.625rem] text-muted-foreground">
+                    <div className="truncate text-[0.6875rem] text-muted-foreground">
                       {item.text}
                     </div>
                   </div>
@@ -382,7 +382,7 @@ export default function DashboardPage() {
                       item.state === "resolved" && "bg-[var(--success)]"
                     )}
                   />
-                  <span className="shrink-0 text-[0.625rem] whitespace-nowrap text-muted-foreground">
+                  <span className="shrink-0 text-[0.6875rem] whitespace-nowrap text-muted-foreground">
                     {relative(item.at)}
                   </span>
                 </motion.div>

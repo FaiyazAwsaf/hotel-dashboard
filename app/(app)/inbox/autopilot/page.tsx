@@ -148,10 +148,10 @@ export default function AutopilotPage() {
                   className="flex items-center gap-2.5 rounded-lg bg-surface px-2.5 py-2"
                 >
                   <ChannelBadge channel={id} size={24} />
-                  <span className="flex-1 text-[0.6875rem]">
+                  <span className="flex-1 text-[0.78125rem]">
                     {t(`inbox.channels.${id}` as never)}
                   </span>
-                  <span className="nums text-[0.625rem] text-muted-foreground">
+                  <span className="nums text-[0.6875rem] text-muted-foreground">
                     {num(
                       data.conversations.filter((c) => c.channel === id).length
                     )}
@@ -179,10 +179,10 @@ export default function AutopilotPage() {
             >
               <div className="pt-2">
                 <div className="flex items-baseline justify-between pb-2">
-                  <span className="text-[0.6875rem] text-muted-foreground">
+                  <span className="text-[0.78125rem] text-muted-foreground">
                     {t("inbox.handOff")}
                   </span>
-                  <span className="nums text-[0.6875rem] font-medium">
+                  <span className="nums text-[0.78125rem] font-medium">
                     {pct(threshold, 0)}
                   </span>
                 </div>
@@ -194,17 +194,17 @@ export default function AutopilotPage() {
                     setThreshold(Array.isArray(value) ? value[0] : value)
                   }
                 />
-                <p className="mt-2 text-[0.625rem] leading-relaxed text-muted-foreground">
+                <p className="mt-2 text-[0.6875rem] leading-relaxed text-muted-foreground">
                   {locale === "bn"
                     ? "এই মাত্রার নিচে আস্থা থাকলে এজেন্ট নিজে উত্তর না দিয়ে মানুষের কাছে পাঠাবে।"
                     : "Below this confidence the agent stops answering and hands the thread to a human."}
                 </p>
 
                 <div className="mt-4 flex items-baseline justify-between pb-2">
-                  <span className="text-[0.6875rem] text-muted-foreground">
+                  <span className="text-[0.78125rem] text-muted-foreground">
                     {t("common.rooms")}
                   </span>
-                  <span className="nums text-[0.6875rem] font-medium">
+                  <span className="nums text-[0.78125rem] font-medium">
                     {num(roomCeiling)}
                   </span>
                 </div>
@@ -256,10 +256,10 @@ export default function AutopilotPage() {
               >
                 <Headset className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
                 <div className="min-w-0 flex-1">
-                  <div className="text-[0.6875rem] font-medium">
+                  <div className="text-[0.78125rem] font-medium">
                     {rule.label[locale]}
                   </div>
-                  <p className="mt-0.5 text-[0.625rem] leading-relaxed text-muted-foreground">
+                  <p className="mt-0.5 text-[0.6875rem] leading-relaxed text-muted-foreground">
                     {rule.hint[locale]}
                   </p>
                 </div>

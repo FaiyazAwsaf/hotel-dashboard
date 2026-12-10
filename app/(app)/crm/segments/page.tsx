@@ -97,21 +97,21 @@ export default function SegmentsPage() {
                   color={segment.color}
                   className="w-24 shrink-0"
                 />
-                <span className="nums ml-auto w-16 text-right text-[0.6875rem] text-muted-foreground">
+                <span className="nums ml-auto w-16 text-right text-[0.78125rem] text-muted-foreground">
                   {num(segment.count)}
                 </span>
-                <span className="nums w-20 text-right text-[0.6875rem] text-muted-foreground">
+                <span className="nums w-20 text-right text-[0.78125rem] text-muted-foreground">
                   {num(segment.nights)}
                 </span>
-                <span className="nums w-20 text-right text-[0.6875rem] font-medium">
+                <span className="nums w-20 text-right text-[0.78125rem] font-medium">
                   {money.compact(segment.value)}
                 </span>
-                <span className="nums w-14 text-right text-[0.6875rem] text-muted-foreground">
+                <span className="nums w-14 text-right text-[0.78125rem] text-muted-foreground">
                   {pct(segment.share, 1)}
                 </span>
               </motion.div>
             ))}
-            <div className="flex items-center gap-1.5 pt-3 text-[0.625rem] text-muted-foreground">
+            <div className="flex items-center gap-1.5 pt-3 text-[0.6875rem] text-muted-foreground">
               <Layers className="size-3" />
               {t("crm.accountValue")} · {t("crm.roomNights")}
             </div>

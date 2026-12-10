@@ -33,7 +33,7 @@ export default function LoginPage() {
       <h1 className="text-2xl font-semibold tracking-tight">
         {t("auth.signInTitle")}
       </h1>
-      <p className="mt-1 text-[0.6875rem] text-muted-foreground">
+      <p className="mt-1 text-[0.78125rem] text-muted-foreground">
         {t("auth.signInSubtitle")}
       </p>
 
@@ -52,7 +52,7 @@ export default function LoginPage() {
 
       <div className="my-4 flex items-center gap-2">
         <span className="h-px flex-1 bg-[var(--hairline)]" />
-        <span className="text-[0.625rem] text-muted-foreground">
+        <span className="text-[0.6875rem] text-muted-foreground">
           {t("auth.orContinueWith")}
         </span>
         <span className="h-px flex-1 bg-[var(--hairline)]" />
@@ -65,7 +65,7 @@ export default function LoginPage() {
             type="email"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
-            className="h-8 rounded-md border border-border bg-card px-2.5 text-xs outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
+            className="h-8 rounded-md border border-border bg-card px-2.5 text-[0.8125rem] outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
           />
         </label>
 
@@ -74,7 +74,7 @@ export default function LoginPage() {
             {t("auth.passwordLabel")}
             <Link
               href="/forgot-password"
-              className="text-[0.625rem] font-normal tracking-normal text-muted-foreground normal-case transition-colors hover:text-foreground"
+              className="text-[0.6875rem] font-normal tracking-normal text-muted-foreground normal-case transition-colors hover:text-foreground"
             >
               {t("auth.forgotPassword")}
             </Link>
@@ -84,7 +84,7 @@ export default function LoginPage() {
               type={show ? "text" : "password"}
               value={password}
               onChange={(event) => setPassword(event.target.value)}
-              className="h-8 w-full rounded-md border border-border bg-card px-2.5 pr-8 text-xs outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
+              className="h-8 w-full rounded-md border border-border bg-card px-2.5 pr-8 text-[0.8125rem] outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
             />
             <button
               type="button"
@@ -112,13 +112,13 @@ export default function LoginPage() {
         </Button>
       </form>
 
-      <p className="mt-4 text-center text-[0.6875rem] text-muted-foreground">
+      <p className="mt-4 text-center text-[0.78125rem] text-muted-foreground">
         {t("auth.noAccount")}{" "}
         <Link href="/signup" className="text-primary hover:underline">
           {t("auth.signUp")}
         </Link>
       </p>
-      <p className="mt-4 text-center text-[0.625rem] leading-relaxed text-muted-foreground/70">
+      <p className="mt-4 text-center text-[0.6875rem] leading-relaxed text-muted-foreground/70">
         {t("auth.terms")}
       </p>
     </motion.div>

@@ -103,10 +103,10 @@ export default function RolesPage() {
                   className="flex items-center border-b border-[var(--hairline)] py-2 last:border-0"
                 >
                   <span style={{ width: 210 }} className="shrink-0 pr-3">
-                    <span className="block truncate text-[0.6875rem]">
+                    <span className="block truncate text-[0.78125rem]">
                       {permission.name[locale]}
                     </span>
-                    <span className="block truncate font-mono text-[0.5625rem] text-muted-foreground">
+                    <span className="block truncate font-mono text-[0.625rem] text-muted-foreground">
                       {permission.id}
                     </span>
                   </span>
@@ -168,7 +168,7 @@ function Legend({
               : `color-mix(in oklch, var(--${tone}) 40%, transparent)`,
         }}
       />
-      <span className="text-[0.625rem] text-muted-foreground">{label}</span>
+      <span className="text-[0.6875rem] text-muted-foreground">{label}</span>
     </span>
   )
 }

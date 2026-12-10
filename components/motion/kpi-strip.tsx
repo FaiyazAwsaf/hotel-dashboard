@@ -35,7 +35,7 @@ export function DeltaPill({
     <span
       data-slot="delta-pill"
       className={cn(
-        "nums inline-flex h-4.5 items-center gap-0.5 rounded-full px-1.5 text-[0.625rem] font-medium",
+        "nums inline-flex h-4.5 items-center gap-0.5 rounded-full px-1.5 text-[0.6875rem] font-medium",
         up
           ? "bg-[color-mix(in_oklch,var(--success)_14%,transparent)] text-[var(--success)]"
           : "bg-[color-mix(in_oklch,var(--destructive)_14%,transparent)] text-[var(--destructive)]",
@@ -78,12 +78,12 @@ export function KpiStrip({
           className="flex min-w-0 flex-col gap-2 px-4 py-3.5"
         >
           <div className="flex items-center justify-between gap-2">
-            <span className="truncate text-[0.6875rem] text-muted-foreground">
+            <span className="truncate text-[0.78125rem] font-semibold text-secondary-foreground">
               {cell.label}
             </span>
             {cell.delta !== undefined ? <DeltaPill value={cell.delta} /> : null}
           </div>
-          <div className="figure truncate text-[1.75rem] leading-none">
+          <div className="figure truncate text-[1.3125rem] leading-none">
             <NumberTicker
               value={cell.value}
               format={cell.format}

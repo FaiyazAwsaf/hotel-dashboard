@@ -43,7 +43,7 @@ export default function IntegrationsPage() {
                 title={
                   <span className="flex items-center gap-2">
                     <span
-                      className="flex size-6 items-center justify-center rounded-md text-[0.625rem] font-semibold"
+                      className="flex size-6 items-center justify-center rounded-md text-[0.6875rem] font-semibold"
                       style={{
                         background: `color-mix(in oklch, var(--hue-${integration.hue}) 16%, transparent)`,
                         color: `var(--hue-${integration.hue})`,

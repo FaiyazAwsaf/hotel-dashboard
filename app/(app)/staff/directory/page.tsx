@@ -59,7 +59,7 @@ export default function StaffDirectoryPage() {
               <span className="block truncate font-medium">
                 {row.original.name[locale]}
               </span>
-              <span className="block truncate text-[0.625rem] text-muted-foreground">
+              <span className="block truncate text-[0.6875rem] text-muted-foreground">
                 {row.original.role[locale]}
               </span>
             </span>

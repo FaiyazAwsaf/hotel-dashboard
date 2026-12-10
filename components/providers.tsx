@@ -26,7 +26,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
               toastOptions={{
                 classNames: {
                   toast:
-                    "!rounded-lg !border-border !bg-popover !text-popover-foreground !text-xs",
+                    "!rounded-lg !border-border !bg-popover !text-popover-foreground !text-[0.8125rem]",
                 },
               }}
             />

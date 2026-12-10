@@ -98,7 +98,7 @@ export default function CampaignsPage() {
               >
                 <div className="flex items-baseline gap-2 pt-1">
                   <span className="figure text-xl">{num(campaign.sent)}</span>
-                  <span className="text-[0.625rem] text-muted-foreground">
+                  <span className="text-[0.6875rem] text-muted-foreground">
                     {campaign.scheduledAt
                       ? t("crm.forms.recipientsLabel")
                       : t("common.total").toLowerCase()}
@@ -120,7 +120,7 @@ export default function CampaignsPage() {
                   {campaign.scheduledAt ? (
                     <>
                       <CalendarClock className="size-3 text-muted-foreground" />
-                      <span className="text-[0.625rem] text-muted-foreground">
+                      <span className="text-[0.6875rem] text-muted-foreground">
                         {t("crm.forms.scheduledFor", {
                           date: date(campaign.scheduledAt, {
                             day: "numeric",
@@ -135,7 +135,7 @@ export default function CampaignsPage() {
                   ) : (
                     <>
                       <Sparkles className="size-3 text-primary" />
-                      <span className="text-[0.625rem] text-muted-foreground">
+                      <span className="text-[0.6875rem] text-muted-foreground">
                         {locale === "bn"
                           ? `এআই প্রস্তাব: ${pct(campaign.booked * 100 + 3, 0)} পর্যন্ত বাড়ানো সম্ভব`
                           : `AI suggests headroom to ${pct(campaign.booked * 100 + 3, 0)}`}

@@ -44,7 +44,7 @@ export default function VerifyOtpPage() {
       <h1 className="text-xl font-medium tracking-tight">
         {t("auth.otpTitle")}
       </h1>
-      <p className="mt-1 text-[0.6875rem] text-muted-foreground">
+      <p className="mt-1 text-[0.78125rem] text-muted-foreground">
         {t("auth.otpSubtitle", { email: "adib@uvtr-hotel.demo" })}
       </p>
 
@@ -88,7 +88,7 @@ export default function VerifyOtpPage() {
       <button
         disabled={seconds > 0}
         onClick={() => setSeconds(32)}
-        className="mt-3 w-full text-center text-[0.6875rem] text-muted-foreground transition-colors hover:text-foreground disabled:hover:text-muted-foreground"
+        className="mt-3 w-full text-center text-[0.78125rem] text-muted-foreground transition-colors hover:text-foreground disabled:hover:text-muted-foreground"
       >
         {seconds > 0
           ? t("auth.resendIn", { seconds: num(seconds) })

@@ -193,10 +193,10 @@ export default function VmsOverviewPage() {
                       size={22}
                     />
                     <div className="min-w-0 flex-1">
-                      <div className="truncate text-[0.6875rem] font-medium">
+                      <div className="truncate text-[0.78125rem] font-medium">
                         {visitor?.name[locale]}
                       </div>
-                      <div className="truncate text-[0.625rem] text-muted-foreground">
+                      <div className="truncate text-[0.6875rem] text-muted-foreground">
                         {t(`vms.gates.${movement.gate}` as never)} ·{" "}
                         {t(`vms.methods.${movement.method}` as never)}
                       </div>
@@ -212,7 +212,7 @@ export default function VmsOverviewPage() {
                         <Car className="size-2" />
                       </StatusTag>
                     ) : null}
-                    <span className="nums shrink-0 text-[0.625rem] whitespace-nowrap text-muted-foreground">
+                    <span className="nums shrink-0 text-[0.6875rem] whitespace-nowrap text-muted-foreground">
                       {time(movement.at)}
                     </span>
                   </motion.div>
@@ -240,7 +240,7 @@ export default function VmsOverviewPage() {
               <div className="flex flex-col gap-2 pt-1">
                 {gateLoad.map((entry) => (
                   <div key={entry.gate} className="flex items-center gap-2">
-                    <span className="w-28 shrink-0 truncate text-[0.6875rem] text-muted-foreground">
+                    <span className="w-28 shrink-0 truncate text-[0.78125rem] text-muted-foreground">
                       {t(`vms.gates.${entry.gate}` as never)}
                     </span>
                     <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
@@ -251,7 +251,7 @@ export default function VmsOverviewPage() {
                         className="block h-full rounded-full bg-primary"
                       />
                     </span>
-                    <span className="nums w-6 shrink-0 text-right text-[0.6875rem]">
+                    <span className="nums w-6 shrink-0 text-right text-[0.78125rem]">
                       {num(entry.count)}
                     </span>
                   </div>
@@ -279,10 +279,10 @@ export default function VmsOverviewPage() {
                       seed={visitor.photoSeed}
                       size={20}
                     />
-                    <span className="min-w-0 flex-1 truncate text-[0.6875rem]">
+                    <span className="min-w-0 flex-1 truncate text-[0.78125rem]">
                       {visitor.name[locale]}
                     </span>
-                    <span className="nums shrink-0 text-[0.625rem] text-[var(--warning)]">
+                    <span className="nums shrink-0 text-[0.6875rem] text-[var(--warning)]">
                       +
                       {overstayLabel(
                         overstayMinutes(
@@ -297,7 +297,7 @@ export default function VmsOverviewPage() {
                   </div>
                 ))}
                 {overstaying.length === 0 ? (
-                  <p className="py-4 text-center text-[0.625rem] text-muted-foreground">
+                  <p className="py-4 text-center text-[0.6875rem] text-muted-foreground">
                     {t("vms.noFlags")}
                   </p>
                 ) : null}
@@ -338,10 +338,10 @@ export default function VmsOverviewPage() {
                     />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[0.6875rem] font-medium">
+                    <span className="block truncate text-[0.78125rem] font-medium">
                       {visitor.name[locale]}
                     </span>
-                    <span className="block truncate text-[0.625rem] text-muted-foreground">
+                    <span className="block truncate text-[0.6875rem] text-muted-foreground">
                       {visitor.company[locale]}
                     </span>
                   </span>
@@ -351,7 +351,7 @@ export default function VmsOverviewPage() {
                 </Link>
               ))}
               {escalatedOnSite.length === 0 ? (
-                <p className="py-4 text-center text-[0.625rem] text-muted-foreground">
+                <p className="py-4 text-center text-[0.6875rem] text-muted-foreground">
                   {t("common.none")}
                 </p>
               ) : null}

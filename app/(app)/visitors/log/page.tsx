@@ -59,7 +59,7 @@ export default function VisitorLogPage() {
               <span className="block truncate font-medium">
                 {row.original.name[locale]}
               </span>
-              <span className="block truncate text-[0.625rem] text-muted-foreground">
+              <span className="block truncate text-[0.6875rem] text-muted-foreground">
                 {row.original.company[locale]}
               </span>
             </span>
@@ -125,7 +125,7 @@ export default function VisitorLogPage() {
             ? lookups.vehicle.get(row.original.vehicleId)
             : undefined
           return vehicle ? (
-            <span className="nums flex items-center gap-1.5 text-[0.625rem] text-muted-foreground">
+            <span className="nums flex items-center gap-1.5 text-[0.6875rem] text-muted-foreground">
               <Car className="size-3" />
               {vehicle.plate[locale]}
             </span>

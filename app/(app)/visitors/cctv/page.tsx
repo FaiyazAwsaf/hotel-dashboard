@@ -56,7 +56,8 @@ export default function CctvPage() {
 
   const zones = React.useMemo(() => {
     const seen = new Map<string, string>()
-    for (const camera of data.cameras) seen.set(camera.zone.en, camera.zone[locale])
+    for (const camera of data.cameras)
+      seen.set(camera.zone.en, camera.zone[locale])
     return [...seen.entries()]
   }, [data.cameras, locale])
 
@@ -88,7 +89,12 @@ export default function CctvPage() {
         value: data.cameras.length,
         color: CHART_COLORS[0],
       },
-      { id: "live", label: t("vms.cctv.live"), value: count("live"), color: CHART_COLORS[5] },
+      {
+        id: "live",
+        label: t("vms.cctv.live"),
+        value: count("live"),
+        color: CHART_COLORS[5],
+      },
       {
         id: "degraded",
         label: t("vms.cctv.degraded"),
@@ -124,8 +130,10 @@ export default function CctvPage() {
         <aside className="flex w-[13.5rem] shrink-0 flex-col overflow-hidden rounded-xl bg-card ring-1 ring-foreground/10">
           <div className="flex h-10 shrink-0 items-center gap-2 border-b border-[var(--hairline)] px-3">
             <Video className="size-3.5 text-muted-foreground" />
-            <span className="text-xs font-medium">{t("vms.cctv.cameras")}</span>
-            <span className="nums ml-auto rounded-full bg-muted px-1.5 text-[0.625rem] text-muted-foreground">
+            <span className="text-[0.8125rem] font-medium">
+              {t("vms.cctv.cameras")}
+            </span>
+            <span className="nums ml-auto rounded-full bg-muted px-1.5 text-[0.6875rem] text-muted-foreground">
               {num(cameras.length)}
             </span>
           </div>
@@ -134,7 +142,7 @@ export default function CctvPage() {
             <select
               value={zone}
               onChange={(event) => setZone(event.target.value)}
-              className="h-7 w-full rounded-md border border-border bg-surface px-2 text-[0.6875rem] outline-none focus-visible:border-ring"
+              className="h-7 w-full rounded-md border border-border bg-surface px-2 text-[0.78125rem] outline-none focus-visible:border-ring"
             >
               <option value="all">{t("vms.cctv.allZones")}</option>
               {zones.map(([key, label]) => (
@@ -166,10 +174,10 @@ export default function CctvPage() {
                   )}
                 />
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[0.6875rem]">
+                  <span className="block truncate text-[0.78125rem]">
                     {camera.name[locale]}
                   </span>
-                  <span className="nums block truncate text-[0.5625rem] text-muted-foreground">
+                  <span className="nums block truncate text-[0.625rem] text-muted-foreground">
                     {camera.code} · {camera.resolution}
                   </span>
                 </span>
@@ -190,7 +198,9 @@ export default function CctvPage() {
               <motion.div
                 layout
                 className="grid gap-2"
-                style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}
+                style={{
+                  gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
+                }}
               >
                 <AnimatePresence initial={false}>
                   {wall.map((camera) => (
@@ -206,7 +216,7 @@ export default function CctvPage() {
                 </AnimatePresence>
               </motion.div>
 
-              <p className="pt-3 pb-1 text-center text-[0.625rem] text-muted-foreground">
+              <p className="pt-3 pb-1 text-center text-[0.6875rem] text-muted-foreground">
                 {t("vms.cctv.demoNotice")}
               </p>
             </ScrollFade>
@@ -244,10 +254,10 @@ export default function CctvPage() {
                   <StatusTag hue={STATUS_HUE[expanded.status]} dot>
                     {t(`vms.cctv.${expanded.status}` as never)}
                   </StatusTag>
-                  <span className="truncate text-xs font-medium">
+                  <span className="truncate text-[0.8125rem] font-medium">
                     {expanded.name[locale]}
                   </span>
-                  <span className="nums text-[0.625rem] text-muted-foreground">
+                  <span className="nums text-[0.6875rem] text-muted-foreground">
                     {expanded.code}
                   </span>
                   <Button
@@ -262,7 +272,7 @@ export default function CctvPage() {
                 <div className="p-2.5">
                   <CameraTile camera={expanded} dense />
                 </div>
-                <div className="flex items-center gap-3 border-t border-[var(--hairline)] px-3 py-2 text-[0.625rem] text-muted-foreground">
+                <div className="flex items-center gap-3 border-t border-[var(--hairline)] px-3 py-2 text-[0.6875rem] text-muted-foreground">
                   <span>{expanded.zone[locale]}</span>
                   <span className="nums">{expanded.resolution}</span>
                   <span className="nums">
@@ -288,7 +298,9 @@ function SelectedCamera({ camera }: { camera?: Camera }) {
   return (
     <>
       <div className="flex h-10 shrink-0 items-center gap-2 border-b border-[var(--hairline)] px-3">
-        <span className="truncate text-xs font-medium">{camera.name[locale]}</span>
+        <span className="truncate text-[0.8125rem] font-medium">
+          {camera.name[locale]}
+        </span>
       </div>
       <ScrollFade className="min-h-0 flex-1">
         <div className="p-2.5">
@@ -330,7 +342,7 @@ function Row({
   return (
     <div className="flex items-center justify-between gap-2 rounded-md bg-surface px-2 py-1.5">
       <dt className="micro">{label}</dt>
-      <dd className="nums truncate text-[0.6875rem]">{children ?? value}</dd>
+      <dd className="nums truncate text-[0.78125rem]">{children ?? value}</dd>
     </div>
   )
 }

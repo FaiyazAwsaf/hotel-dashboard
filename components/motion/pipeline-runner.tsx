@@ -107,7 +107,7 @@ export function PipelineRunner({
       )}
     >
       <div className="flex items-center justify-between gap-2 px-3.5 py-2.5">
-        <span className="text-xs font-medium">{title}</span>
+        <span className="text-[0.8125rem] font-medium">{title}</span>
         <AnimatePresence mode="popLayout">
           {elapsed > 0 ? (
             <motion.span
@@ -115,7 +115,7 @@ export function PipelineRunner({
               initial={{ opacity: 0, y: -3 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
-              className="nums rounded-full bg-muted px-2 py-0.5 text-[0.625rem] text-muted-foreground"
+              className="nums rounded-full bg-muted px-2 py-0.5 text-[0.6875rem] text-muted-foreground"
             >
               {num(elapsed)} ms
             </motion.span>
@@ -169,13 +169,13 @@ export function PipelineRunner({
                 <div className="min-w-0 flex-1 pt-0.5">
                   <div
                     className={cn(
-                      "text-xs font-medium transition-colors",
+                      "text-[0.8125rem] font-medium transition-colors",
                       status === "pending" && "text-muted-foreground"
                     )}
                   >
                     {step.title}
                   </div>
-                  <div className="mt-0.5 text-[0.6875rem] text-muted-foreground">
+                  <div className="mt-0.5 text-[0.78125rem] text-muted-foreground">
                     {step.hint}
                   </div>
 
@@ -206,7 +206,7 @@ export function PipelineRunner({
       </div>
 
       <div className="flex items-center justify-between gap-2 px-3.5 py-2.5">
-        <div className="flex min-w-0 items-center gap-1.5 text-[0.6875rem] text-muted-foreground">
+        <div className="flex min-w-0 items-center gap-1.5 text-[0.78125rem] text-muted-foreground">
           {state === "running" ? (
             <>
               <span className="size-1.5 animate-pulse rounded-full bg-primary" />
@@ -296,7 +296,7 @@ function StepFill({
         />
       ))}
       {detail ? (
-        <div className="pt-1 font-mono text-[0.625rem] text-muted-foreground">
+        <div className="pt-1 font-mono text-[0.6875rem] text-muted-foreground">
           {detail}
         </div>
       ) : null}

@@ -25,7 +25,7 @@ export default function SelectPropertyPage() {
       <h1 className="text-xl font-medium tracking-tight">
         {t("auth.selectProperty")}
       </h1>
-      <p className="mt-1 text-[0.6875rem] text-muted-foreground">
+      <p className="mt-1 text-[0.78125rem] text-muted-foreground">
         {t("auth.selectPropertySubtitle", { count: num(tenants.length) })}
       </p>
 
@@ -47,7 +47,7 @@ export default function SelectPropertyPage() {
               )}
             >
               <span
-                className="flex size-9 shrink-0 items-center justify-center rounded-lg text-xs font-semibold"
+                className="flex size-9 shrink-0 items-center justify-center rounded-lg text-[0.8125rem] font-semibold"
                 style={{
                   background: `color-mix(in oklch, ${HUE_VAR[tenant.hue]} 16%, transparent)`,
                   color: HUE_VAR[tenant.hue],
@@ -56,10 +56,10 @@ export default function SelectPropertyPage() {
                 {tenant.initials}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-xs font-medium">
+                <span className="block truncate text-[0.8125rem] font-medium">
                   {tenant.name[locale]}
                 </span>
-                <span className="nums block truncate text-[0.625rem] text-muted-foreground">
+                <span className="nums block truncate text-[0.6875rem] text-muted-foreground">
                   {tenant.city[locale]} · {num(tenant.roomCount)}{" "}
                   {t("common.rooms").toLowerCase()} · {tenant.currency}
                 </span>

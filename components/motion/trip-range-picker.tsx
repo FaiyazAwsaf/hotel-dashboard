@@ -90,7 +90,9 @@ export function TripRangePicker({
       )}
     >
       <div className="flex items-center justify-between px-3.5 py-2.5">
-        <span className="text-xs font-medium">{t("bookings.selectDates")}</span>
+        <span className="text-[0.8125rem] font-medium">
+          {t("bookings.selectDates")}
+        </span>
         <AnimatePresence mode="popLayout">
           {nights > 0 ? (
             <motion.span
@@ -99,7 +101,7 @@ export function TripRangePicker({
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.9 }}
               transition={{ duration: 0.16 }}
-              className="nums rounded-full bg-[color-mix(in_oklch,var(--primary)_13%,transparent)] px-2 py-0.5 text-[0.625rem] font-medium text-primary"
+              className="nums rounded-full bg-[color-mix(in_oklch,var(--primary)_13%,transparent)] px-2 py-0.5 text-[0.6875rem] font-medium text-primary"
             >
               {num(nights)} {t(nights === 1 ? "common.night" : "common.nights")}
             </motion.span>
@@ -169,7 +171,7 @@ export function TripRangePicker({
               <button
                 key={preset.id}
                 onClick={() => applyPreset(preset.id)}
-                className="h-6 shrink-0 rounded-full border border-border px-2.5 text-[0.6875rem] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                className="h-6 shrink-0 rounded-full border border-border px-2.5 text-[0.78125rem] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
               >
                 {t(preset.labelKey)}
               </button>
@@ -180,7 +182,7 @@ export function TripRangePicker({
               onChange({})
               setFocus("from")
             }}
-            className="shrink-0 text-[0.6875rem] text-muted-foreground transition-colors hover:text-foreground"
+            className="shrink-0 text-[0.78125rem] text-muted-foreground transition-colors hover:text-foreground"
           >
             {t("common.clear")}
           </button>

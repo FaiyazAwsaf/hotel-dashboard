@@ -38,14 +38,14 @@ export default function LocalizationPage() {
                       : "ring-foreground/[0.06] hover:bg-muted"
                   )}
                 >
-                  <span className="flex size-8 items-center justify-center rounded-lg bg-muted text-[0.6875rem] font-semibold">
+                  <span className="flex size-8 items-center justify-center rounded-lg bg-muted text-[0.78125rem] font-semibold">
                     {LOCALE_META[code].short}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-xs font-medium">
+                    <span className="block truncate text-[0.8125rem] font-medium">
                       {LOCALE_META[code].nativeLabel}
                     </span>
-                    <span className="block truncate text-[0.625rem] text-muted-foreground">
+                    <span className="block truncate text-[0.6875rem] text-muted-foreground">
                       {LOCALE_META[code].label} · {LOCALE_META[code].region}
                     </span>
                   </span>
@@ -88,7 +88,7 @@ export default function LocalizationPage() {
             </div>
             <div className="mt-3 flex items-center gap-1.5">
               <Globe className="size-3 text-muted-foreground" />
-              <span className="text-[0.625rem] text-muted-foreground">
+              <span className="text-[0.6875rem] text-muted-foreground">
                 {locale === "bn"
                   ? "বাংলায় সংখ্যা, তারিখ ও মুদ্রা স্বয়ংক্রিয়ভাবে বাংলা রীতিতে দেখানো হয়।"
                   : "Numerals, dates and currency follow the selected locale automatically."}
@@ -109,7 +109,7 @@ function Preview({ label, value }: { label: string; value: React.ReactNode }) {
         key={String(value)}
         initial={{ opacity: 0, y: 3 }}
         animate={{ opacity: 1, y: 0 }}
-        className="nums text-[0.6875rem] font-medium"
+        className="nums text-[0.78125rem] font-medium"
       >
         {value}
       </motion.span>

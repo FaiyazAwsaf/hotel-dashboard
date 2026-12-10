@@ -50,7 +50,7 @@ export function CameraTile({
         {offline ? (
           <div className="flex h-full flex-col items-center justify-center gap-1.5 text-[oklch(0.55_0_0)]">
             <VideoOff className="size-5" />
-            <span className="text-[0.625rem]">{t("vms.cctv.noSignal")}</span>
+            <span className="text-[0.6875rem]">{t("vms.cctv.noSignal")}</span>
           </div>
         ) : (
           <SyntheticFrame camera={camera} />
@@ -59,13 +59,13 @@ export function CameraTile({
         {/* Operator chrome */}
         <div className="pointer-events-none absolute inset-0 flex flex-col justify-between p-1.5">
           <div className="flex items-start justify-between gap-1">
-            <span className="nums rounded bg-black/55 px-1.5 py-0.5 text-[0.5625rem] font-medium text-white/90 backdrop-blur-sm">
+            <span className="nums rounded bg-black/55 px-1.5 py-0.5 text-[0.625rem] font-medium text-white/90 backdrop-blur-sm">
               {camera.code}
             </span>
             {camera.recording ? (
               <span className="flex items-center gap-1 rounded bg-black/55 px-1.5 py-0.5 backdrop-blur-sm">
                 <Circle className="size-1.5 animate-pulse fill-[oklch(0.62_0.22_25)] text-[oklch(0.62_0.22_25)]" />
-                <span className="text-[0.5625rem] font-medium text-white/90">
+                <span className="text-[0.625rem] font-medium text-white/90">
                   {t("vms.cctv.recording")}
                 </span>
               </span>
@@ -73,11 +73,11 @@ export function CameraTile({
           </div>
 
           <div className="flex items-end justify-between gap-1">
-            <span className="min-w-0 rounded bg-black/55 px-1.5 py-0.5 text-[0.5625rem] text-white/90 backdrop-blur-sm">
+            <span className="min-w-0 rounded bg-black/55 px-1.5 py-0.5 text-[0.625rem] text-white/90 backdrop-blur-sm">
               <span className="block truncate">{camera.name[locale]}</span>
             </span>
             {!offline && !dense ? (
-              <span className="nums flex shrink-0 items-center gap-1 rounded bg-black/55 px-1.5 py-0.5 text-[0.5625rem] text-white/90 backdrop-blur-sm">
+              <span className="nums flex shrink-0 items-center gap-1 rounded bg-black/55 px-1.5 py-0.5 text-[0.625rem] text-white/90 backdrop-blur-sm">
                 <Users className="size-2" />
                 {num(camera.peopleCount)}
               </span>
@@ -117,13 +117,13 @@ export function CameraTile({
               offline && "bg-[var(--destructive)]"
             )}
           />
-          <span className="truncate text-[0.625rem] text-muted-foreground">
+          <span className="truncate text-[0.6875rem] text-muted-foreground">
             {camera.zone[locale]}
           </span>
           {camera.ptz ? (
             <Move className="size-2.5 shrink-0 text-muted-foreground" />
           ) : null}
-          <span className="nums ml-auto shrink-0 text-[0.5625rem] text-muted-foreground">
+          <span className="nums ml-auto shrink-0 text-[0.625rem] text-muted-foreground">
             {camera.resolution}
           </span>
         </div>
@@ -265,7 +265,7 @@ function FrameClock({ offline }: { offline: boolean }) {
     .join(":")
 
   return (
-    <span className="pointer-events-none absolute top-1.5 left-1/2 -translate-x-1/2 rounded bg-black/55 px-1.5 py-0.5 font-mono text-[0.5625rem] text-white/85 tabular-nums backdrop-blur-sm">
+    <span className="pointer-events-none absolute top-1.5 left-1/2 -translate-x-1/2 rounded bg-black/55 px-1.5 py-0.5 font-mono text-[0.625rem] text-white/85 tabular-nums backdrop-blur-sm">
       {stamp}
     </span>
   )

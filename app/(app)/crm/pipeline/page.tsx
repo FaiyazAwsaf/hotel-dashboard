@@ -162,7 +162,7 @@ export default function PipelinePage() {
             >
               <header className="flex h-11 shrink-0 items-center gap-2 border-b border-[var(--hairline)] px-3">
                 <KanbanSquare className="size-3.5 text-muted-foreground" />
-                <span className="truncate text-xs font-medium">
+                <span className="truncate text-[0.8125rem] font-medium">
                   {openDeal.title[locale]}
                 </span>
                 <Button
@@ -197,14 +197,14 @@ export default function PipelinePage() {
                 <div className="mt-4 rounded-lg bg-surface p-3">
                   <div className="flex items-center gap-1.5">
                     <Sparkles className="size-3 text-primary" />
-                    <span className="text-[0.6875rem] font-medium">
+                    <span className="text-[0.78125rem] font-medium">
                       {t("crm.nextBestAction")}
                     </span>
                     <StatusTag hue="blue" className="ml-auto">
                       {t("crm.aiDrafted")}
                     </StatusTag>
                   </div>
-                  <p className="mt-2 text-[0.6875rem] leading-relaxed text-muted-foreground">
+                  <p className="mt-2 text-[0.78125rem] leading-relaxed text-muted-foreground">
                     <StreamingText
                       text={openDeal.aiNextAction[locale]}
                       charsPerTick={3}
@@ -217,10 +217,10 @@ export default function PipelinePage() {
                   <div className="micro pb-2">{t("crm.companies")}</div>
                   <div className="flex items-center gap-2 rounded-lg bg-card p-2.5 ring-1 ring-foreground/[0.08]">
                     <Building2 className="size-3.5 text-muted-foreground" />
-                    <span className="text-[0.6875rem] font-medium">
+                    <span className="text-[0.78125rem] font-medium">
                       {lookups.company.get(openDeal.companyId)?.name}
                     </span>
-                    <span className="nums ml-auto text-[0.625rem] text-muted-foreground">
+                    <span className="nums ml-auto text-[0.6875rem] text-muted-foreground">
                       {pct(openDeal.probability, 0)}
                     </span>
                   </div>
@@ -240,10 +240,10 @@ export default function PipelinePage() {
                     ].map((event, index) => (
                       <div key={index} className="relative">
                         <span className="absolute top-1 -left-4 size-[7px] rounded-full bg-primary ring-2 ring-background" />
-                        <div className="text-[0.6875rem]">
+                        <div className="text-[0.78125rem]">
                           {t(event.key as never)}
                         </div>
-                        <div className="nums text-[0.625rem] text-muted-foreground">
+                        <div className="nums text-[0.6875rem] text-muted-foreground">
                           {date(event.at, {
                             day: "numeric",
                             month: "short",
@@ -289,13 +289,13 @@ function StageColumn({
     >
       <div className="flex shrink-0 items-center gap-2 px-3 py-2.5">
         <HueDot hue={hue} />
-        <span className="text-[0.6875rem] font-medium">
+        <span className="text-[0.78125rem] font-medium">
           {t(`crm.stages.${stage}` as never)}
         </span>
-        <span className="nums rounded-full bg-muted px-1.5 text-[0.625rem] text-muted-foreground">
+        <span className="nums rounded-full bg-muted px-1.5 text-[0.6875rem] text-muted-foreground">
           {num(deals.length)}
         </span>
-        <span className="nums ml-auto text-[0.625rem] text-muted-foreground">
+        <span className="nums ml-auto text-[0.6875rem] text-muted-foreground">
           <NumberTicker
             value={total}
             prefix={money.symbol}
@@ -346,7 +346,7 @@ function DealCard({
       )}
     >
       <div className="flex items-start gap-2">
-        <span className="min-w-0 flex-1 text-[0.6875rem] leading-snug font-medium">
+        <span className="min-w-0 flex-1 text-[0.78125rem] leading-snug font-medium">
           {deal.title[locale]}
         </span>
         {company ? (
@@ -355,14 +355,14 @@ function DealCard({
           </StatusTag>
         ) : null}
       </div>
-      <div className="mt-1.5 truncate text-[0.625rem] text-muted-foreground">
+      <div className="mt-1.5 truncate text-[0.6875rem] text-muted-foreground">
         {company?.name}
       </div>
       <div className="mt-2 flex items-center gap-2">
-        <span className="nums text-[0.6875rem] font-medium">
+        <span className="nums text-[0.78125rem] font-medium">
           {money.compact(deal.value)}
         </span>
-        <span className="nums flex items-center gap-1 text-[0.625rem] text-muted-foreground">
+        <span className="nums flex items-center gap-1 text-[0.6875rem] text-muted-foreground">
           <CalendarDays className="size-2.5" />
           {date(deal.closeDate)}
         </span>
@@ -389,7 +389,7 @@ function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-lg bg-surface p-2.5">
       <div className="micro">{label}</div>
-      <div className="nums mt-1 text-xs font-medium">{value}</div>
+      <div className="nums mt-1 text-[0.8125rem] font-medium">{value}</div>
     </div>
   )
 }

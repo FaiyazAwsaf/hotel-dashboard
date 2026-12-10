@@ -139,17 +139,17 @@ function DashboardSummary({
     `${value > 0 ? "+" : value < 0 ? "−" : ""}${pct(Math.abs(value), 1)}`
 
   return (
-    <div className="flex flex-col gap-6 text-xs">
+    <div className="flex flex-col gap-6 text-[0.8125rem]">
       <section className="grid grid-cols-4 gap-2">
         {kpis.map((kpi) => (
           <div key={kpi.id} className="rounded-lg bg-muted/60 px-3 py-2.5">
-            <div className="text-[0.625rem] text-muted-foreground">
+            <div className="text-[0.6875rem] text-muted-foreground">
               {t(kpi.labelKey as never)}
             </div>
             <div className="nums mt-0.5 text-base font-medium">
               {kpiValue(kpi)}
             </div>
-            <div className="nums text-[0.625rem] text-muted-foreground">
+            <div className="nums text-[0.6875rem] text-muted-foreground">
               {signed(kpi.delta)} {t("common.vsLastPeriod")}
             </div>
           </div>

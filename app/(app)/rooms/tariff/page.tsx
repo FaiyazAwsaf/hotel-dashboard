@@ -55,7 +55,7 @@ export default function TariffPage() {
                     <span
                       key={isoDay(day)}
                       className={cn(
-                        "nums flex-1 text-center text-[0.5625rem]",
+                        "nums flex-1 text-center text-[0.625rem]",
                         weekend
                           ? "font-medium text-foreground"
                           : "text-muted-foreground"
@@ -80,7 +80,7 @@ export default function TariffPage() {
                       className="size-2 rounded-[3px]"
                       style={{ background: HUE_VAR[type.hue] }}
                     />
-                    <span className="truncate text-[0.6875rem]">
+                    <span className="truncate text-[0.78125rem]">
                       {t(`rooms.types.${type.id}` as never)}
                     </span>
                   </span>
@@ -101,7 +101,7 @@ export default function TariffPage() {
                         animate={{ opacity: 1 }}
                         transition={{ delay: index * 0.006 }}
                         title={`${date(iso)} · ${num(Math.round(demand))}%`}
-                        className="nums mx-px flex-1 rounded py-1 text-center text-[0.625rem]"
+                        className="nums mx-px flex-1 rounded py-1 text-center text-[0.6875rem]"
                         style={{
                           background: `color-mix(in oklch, var(--primary) ${Math.round(heat * 16)}%, transparent)`,
                         }}
@@ -115,11 +115,11 @@ export default function TariffPage() {
 
               <div className="flex items-center gap-2 pt-3 pb-1">
                 <Tag className="size-3 text-muted-foreground" />
-                <span className="text-[0.625rem] text-muted-foreground">
+                <span className="text-[0.6875rem] text-muted-foreground">
                   {t("rooms.weekendRate")} +16% · {t("rooms.seasonalRate")}
                 </span>
                 <span className="ml-auto flex items-center gap-1.5">
-                  <span className="text-[0.625rem] text-muted-foreground">
+                  <span className="text-[0.6875rem] text-muted-foreground">
                     {t("dashboard.occupancy")}
                   </span>
                   {[0.05, 0.3, 0.6, 1].map((step) => (

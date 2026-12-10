@@ -160,13 +160,13 @@ function Lane({
     >
       <div className="flex shrink-0 items-center gap-2 px-3 py-2.5">
         <HueDot hue={hue} />
-        <span className="text-[0.6875rem] font-medium">
+        <span className="text-[0.78125rem] font-medium">
           {t(`rooms.${lane}` as never)}
         </span>
-        <span className="nums rounded-full bg-muted px-1.5 text-[0.625rem] text-muted-foreground">
+        <span className="nums rounded-full bg-muted px-1.5 text-[0.6875rem] text-muted-foreground">
           {num(tasks.length)}
         </span>
-        <span className="nums ml-auto flex items-center gap-1 text-[0.625rem] text-muted-foreground">
+        <span className="nums ml-auto flex items-center gap-1 text-[0.6875rem] text-muted-foreground">
           <Clock className="size-2.5" />
           {num(Math.round(minutes / 60))}h
         </span>
@@ -214,7 +214,7 @@ function TaskCard({
     >
       <div className="flex items-center gap-2">
         <BedDouble className="size-3 text-muted-foreground" />
-        <span className="nums text-[0.6875rem] font-medium">
+        <span className="nums text-[0.78125rem] font-medium">
           {room ? num(Number(room.number), { useGrouping: false }) : "—"}
         </span>
         <StatusTag hue="slate">
@@ -224,7 +224,7 @@ function TaskCard({
           {t(`common.${task.priority}` as never)}
         </StatusTag>
       </div>
-      <div className="mt-1.5 flex items-center gap-1.5 text-[0.625rem] text-muted-foreground">
+      <div className="mt-1.5 flex items-center gap-1.5 text-[0.6875rem] text-muted-foreground">
         <Sparkles className="size-2.5" />
         <span className="truncate">{task.note[locale]}</span>
       </div>
@@ -236,16 +236,16 @@ function TaskCard({
               seed={assignee.avatarSeed}
               size={18}
             />
-            <span className="truncate text-[0.625rem]">
+            <span className="truncate text-[0.6875rem]">
               {assignee.name[locale]}
             </span>
           </span>
         ) : (
-          <span className="text-[0.625rem] text-muted-foreground">
+          <span className="text-[0.6875rem] text-muted-foreground">
             {t("rooms.unassigned")}
           </span>
         )}
-        <span className="nums ml-auto text-[0.625rem] text-muted-foreground">
+        <span className="nums ml-auto text-[0.6875rem] text-muted-foreground">
           {num(task.minutes)}m
         </span>
       </div>

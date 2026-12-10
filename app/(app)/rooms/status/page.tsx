@@ -125,7 +125,7 @@ export default function RoomStatusPage() {
                           className="size-1.5 rounded-full"
                           style={{ background: STATE_TOKEN[room.housekeeping] }}
                         />
-                        <span className="nums text-[0.6875rem] font-medium">
+                        <span className="nums text-[0.78125rem] font-medium">
                           {num(Number(room.number), { useGrouping: false })}
                         </span>
                       </span>
@@ -135,7 +135,7 @@ export default function RoomStatusPage() {
                           background: `color-mix(in oklch, ${HUE_VAR[lookups.roomType.get(room.typeId)?.hue ?? "slate"]} 45%, transparent)`,
                         }}
                       />
-                      <span className="text-[0.5625rem] text-muted-foreground">
+                      <span className="text-[0.625rem] text-muted-foreground">
                         {room.occupied
                           ? t("rooms.occupied")
                           : t("rooms.vacant")}

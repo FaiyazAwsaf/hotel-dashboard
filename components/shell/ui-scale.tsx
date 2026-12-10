@@ -79,7 +79,7 @@ export function UiScaleControl() {
             className="gap-1"
           >
             <Type />
-            <span className="nums text-[0.625rem] tabular-nums">
+            <span className="nums text-[0.6875rem] tabular-nums">
               {num(Math.round(uiScale * 100))}%
             </span>
           </Button>
@@ -87,8 +87,10 @@ export function UiScaleControl() {
       />
       <PopoverContent align="end" className="w-[232px] gap-0 p-0">
         <div className="px-3 py-2">
-          <div className="text-xs font-medium">{t("shell.uiScale")}</div>
-          <p className="mt-0.5 text-[0.625rem] leading-relaxed text-muted-foreground">
+          <div className="text-[0.8125rem] font-medium">
+            {t("shell.uiScale")}
+          </div>
+          <p className="mt-0.5 text-[0.6875rem] leading-relaxed text-muted-foreground">
             {t("shell.uiScaleHint")}
           </p>
         </div>
@@ -139,10 +141,10 @@ export function UiScaleControl() {
                 >
                   A
                 </span>
-                <span className="flex-1 truncate text-[0.6875rem]">
+                <span className="flex-1 truncate text-[0.78125rem]">
                   {t(preset.labelKey as TranslationKey)}
                 </span>
-                <span className="nums text-[0.625rem] text-muted-foreground">
+                <span className="nums text-[0.6875rem] text-muted-foreground">
                   {num(Math.round(preset.value * 100))}%
                 </span>
                 {activePreset ? (

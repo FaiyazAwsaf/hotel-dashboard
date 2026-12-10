@@ -89,7 +89,7 @@ export function CopilotChat({
             </motion.div>
             <div>
               <p className="text-sm font-medium">{t("ai.copilot")}</p>
-              <p className="mt-0.5 text-[0.6875rem] text-muted-foreground">
+              <p className="mt-0.5 text-[0.78125rem] text-muted-foreground">
                 {t("ai.copilotSubtitle")} · {tenant.name[locale]}
               </p>
             </div>
@@ -106,7 +106,7 @@ export function CopilotChat({
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: index * 0.04 }}
                   onClick={() => ask(prompt[locale])}
-                  className="rounded-lg bg-card px-3 py-2 text-left text-[0.6875rem] ring-1 ring-foreground/[0.08] transition-colors hover:bg-muted"
+                  className="rounded-lg bg-card px-3 py-2 text-left text-[0.78125rem] ring-1 ring-foreground/[0.08] transition-colors hover:bg-muted"
                 >
                   {prompt[locale]}
                 </motion.button>
@@ -147,7 +147,7 @@ export function CopilotChat({
             }}
             rows={1}
             placeholder={t("ai.askPlaceholder")}
-            className="max-h-24 min-h-7 flex-1 resize-none bg-transparent px-2 py-1.5 text-xs outline-none placeholder:text-muted-foreground"
+            className="max-h-24 min-h-7 flex-1 resize-none bg-transparent px-2 py-1.5 text-[0.8125rem] outline-none placeholder:text-muted-foreground"
           />
           <Button type="submit" size="icon" disabled={!input.trim()}>
             <ArrowUp />
@@ -157,7 +157,7 @@ export function CopilotChat({
           <div className="mx-auto mt-1.5 flex w-full max-w-[640px] justify-end">
             <button
               onClick={() => setTurns([])}
-              className="flex items-center gap-1 text-[0.625rem] text-muted-foreground transition-colors hover:text-foreground"
+              className="flex items-center gap-1 text-[0.6875rem] text-muted-foreground transition-colors hover:text-foreground"
             >
               <RotateCcw className="size-2.5" />
               {t("ai.newChat")}
@@ -184,7 +184,7 @@ function TurnBlock({
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-start justify-end gap-2">
-        <div className="max-w-[80%] rounded-xl rounded-tr-sm bg-primary px-3 py-2 text-xs text-primary-foreground">
+        <div className="max-w-[80%] rounded-xl rounded-tr-sm bg-primary px-3 py-2 text-[0.8125rem] text-primary-foreground">
           {turn.question}
         </div>
         <Avatar name="Adib Mohsin" seed="adib" size={22} className="mt-0.5" />
@@ -202,7 +202,7 @@ function TurnBlock({
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="flex items-center gap-2 text-[0.6875rem] text-muted-foreground"
+                className="flex items-center gap-2 text-[0.78125rem] text-muted-foreground"
               >
                 <ThinkingDots />
                 {turn.answer.thinking[locale]}
@@ -224,7 +224,7 @@ function TurnBlock({
             <motion.div
               initial={{ opacity: 0, y: 4 }}
               animate={{ opacity: 1, y: 0 }}
-              className="text-xs leading-relaxed"
+              className="text-[0.8125rem] leading-relaxed"
             >
               <StreamingText
                 text={turn.answer.answer[locale]}
@@ -241,14 +241,14 @@ function TurnBlock({
                 className="space-y-2 pt-1"
               >
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="flex items-center gap-1 text-[0.625rem] text-muted-foreground">
+                  <span className="flex items-center gap-1 text-[0.6875rem] text-muted-foreground">
                     <BookOpen className="size-2.5" />
                     {t("ai.sources")}
                   </span>
                   {turn.answer.sources.map((source, index) => (
                     <span
                       key={index}
-                      className="rounded-full bg-muted px-2 py-0.5 text-[0.625rem] text-muted-foreground"
+                      className="rounded-full bg-muted px-2 py-0.5 text-[0.6875rem] text-muted-foreground"
                     >
                       {source[locale]}
                     </span>
@@ -264,7 +264,7 @@ function TurnBlock({
                     <button
                       key={index}
                       onClick={() => onAsk(followUp[locale])}
-                      className="rounded-full border border-border px-2.5 py-1 text-[0.625rem] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                      className="rounded-full border border-border px-2.5 py-1 text-[0.6875rem] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                     >
                       {followUp[locale]}
                     </button>

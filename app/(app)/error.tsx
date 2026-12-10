@@ -18,7 +18,7 @@ export default function AppError({
         <TriangleAlert className="size-5" />
       </span>
       <p className="text-sm font-medium">Something went wrong</p>
-      <p className="max-w-[46ch] font-mono text-[0.6875rem] text-muted-foreground">
+      <p className="max-w-[46ch] font-mono text-[0.78125rem] text-muted-foreground">
         {error.message}
       </p>
       <Button size="sm" onClick={reset} className="mt-1">

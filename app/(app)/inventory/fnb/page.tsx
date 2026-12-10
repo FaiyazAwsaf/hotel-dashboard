@@ -166,7 +166,9 @@ export default function FnbPage() {
                 <div key={row.id}>
                   <div className="flex items-center gap-2 pb-1.5">
                     <UtensilsCrossed className="size-3 text-muted-foreground" />
-                    <span className="truncate text-[0.6875rem]">{row.label}</span>
+                    <span className="truncate text-[0.78125rem]">
+                      {row.label}
+                    </span>
                     <StatusTag hue="slate" className="ml-auto">
                       {num(row.covers)}
                     </StatusTag>

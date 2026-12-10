@@ -281,7 +281,7 @@ export default function ReportStudioPage() {
               onChange={(event) => setPrompt(event.target.value)}
               rows={3}
               placeholder={t("ai.reportPlaceholder")}
-              className="w-full resize-none bg-transparent text-xs outline-none placeholder:text-muted-foreground"
+              className="w-full resize-none bg-transparent text-[0.8125rem] outline-none placeholder:text-muted-foreground"
             />
             <div className="micro pt-2 pb-1.5">{t("ai.templates")}</div>
             <div className="flex flex-wrap gap-1">
@@ -289,7 +289,7 @@ export default function ReportStudioPage() {
                 <button
                   key={template.id}
                   onClick={() => setPrompt(template[locale])}
-                  className="rounded-full border border-border px-2 py-0.5 text-[0.625rem] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                  className="rounded-full border border-border px-2 py-0.5 text-[0.6875rem] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                 >
                   {template[locale]}
                 </button>
@@ -335,7 +335,7 @@ export default function ReportStudioPage() {
                     <FileText className="size-5" />
                   </span>
                   <p className="text-sm font-medium">{t("ai.reportStudio")}</p>
-                  <p className="max-w-[40ch] text-[0.6875rem] text-muted-foreground">
+                  <p className="max-w-[40ch] text-[0.78125rem] text-muted-foreground">
                     {t("ai.reportStudioSubtitle")}
                   </p>
                 </motion.div>
@@ -351,14 +351,14 @@ export default function ReportStudioPage() {
                       <Sparkles className="size-2" />
                       {t("common.ai")}
                     </StatusTag>
-                    <span className="nums text-[0.625rem] text-muted-foreground">
+                    <span className="nums text-[0.6875rem] text-muted-foreground">
                       {generatedOn}
                     </span>
                   </div>
                   <h2 className="mt-2 text-lg font-medium tracking-tight">
                     {title}
                   </h2>
-                  <p className="mt-0.5 text-[0.6875rem] text-muted-foreground">
+                  <p className="mt-0.5 text-[0.78125rem] text-muted-foreground">
                     {tenant.name[locale]} · {tenant.city[locale]}
                   </p>
 
@@ -373,7 +373,7 @@ export default function ReportStudioPage() {
                     show={pipeline.active >= 4}
                     title={t("ai.narrative")}
                   >
-                    <p className="text-xs leading-relaxed">
+                    <p className="text-[0.8125rem] leading-relaxed">
                       <StreamingText
                         text={narrative}
                         enabled={pipeline.active >= 4}
@@ -467,7 +467,7 @@ export default function ReportStudioPage() {
                       {segments.map((segment) => (
                         <span
                           key={segment.segment}
-                          className="flex items-center gap-1.5 text-[0.625rem]"
+                          className="flex items-center gap-1.5 text-[0.6875rem]"
                         >
                           <span
                             className="size-1.5 rounded-full"
@@ -495,7 +495,7 @@ export default function ReportStudioPage() {
                       ].map((source) => (
                         <span
                           key={source}
-                          className="flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-[0.625rem] text-muted-foreground"
+                          className="flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-[0.6875rem] text-muted-foreground"
                         >
                           <BookOpen className="size-2.5" />
                           {source}
@@ -573,19 +573,19 @@ function ReportPrint({
     `${value > 0 ? "+" : value < 0 ? "−" : ""}${pct(Math.abs(value), 1)}`
 
   return (
-    <div className="flex flex-col gap-6 text-xs">
+    <div className="flex flex-col gap-6 text-[0.8125rem]">
       <div>
         <div className="flex items-center gap-2">
           <StatusTag hue="blue" dot>
             <Sparkles className="size-2" />
             {t("common.ai")}
           </StatusTag>
-          <span className="nums text-[0.625rem] text-muted-foreground">
+          <span className="nums text-[0.6875rem] text-muted-foreground">
             {date}
           </span>
         </div>
         <h2 className="mt-2 text-lg font-medium tracking-tight">{title}</h2>
-        <p className="mt-0.5 text-[0.6875rem] text-muted-foreground">
+        <p className="mt-0.5 text-[0.78125rem] text-muted-foreground">
           {tenant.name[locale]} · {tenant.city[locale]}
         </p>
       </div>
@@ -593,13 +593,13 @@ function ReportPrint({
       <section className="grid grid-cols-3 gap-2">
         {kpis.map((kpi) => (
           <div key={kpi.id} className="rounded-lg bg-muted/60 px-3 py-2.5">
-            <div className="text-[0.625rem] text-muted-foreground">
+            <div className="text-[0.6875rem] text-muted-foreground">
               {t(kpi.labelKey as never)}
             </div>
             <div className="nums mt-0.5 text-base font-medium">
               {kpiValue(kpi)}
             </div>
-            <div className="nums text-[0.625rem] text-muted-foreground">
+            <div className="nums text-[0.6875rem] text-muted-foreground">
               {signed(kpi.delta)} {t("common.vsLastPeriod")}
             </div>
           </div>
@@ -675,7 +675,7 @@ function ReportPrint({
             </tbody>
           </table>
         </div>
-        <div className="mt-2 flex gap-4 text-[0.625rem] text-muted-foreground">
+        <div className="mt-2 flex gap-4 text-[0.6875rem] text-muted-foreground">
           <span className="flex items-center gap-1.5">
             <span className="size-1.5 rounded-full bg-[var(--chart-1)]" />
             {t("dashboard.rooms")}

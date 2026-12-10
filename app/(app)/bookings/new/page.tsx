@@ -255,7 +255,7 @@ export default function NewBookingPage() {
                 onClick={() => !booked && index <= stepIndex && setStep(id)}
                 disabled={!!booked && id !== "confirm"}
                 className={cn(
-                  "flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.6875rem] transition-colors",
+                  "flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.78125rem] transition-colors",
                   current
                     ? "bg-primary text-primary-foreground"
                     : done
@@ -265,7 +265,7 @@ export default function NewBookingPage() {
               >
                 <span
                   className={cn(
-                    "nums flex size-4 items-center justify-center rounded-full text-[0.5625rem]",
+                    "nums flex size-4 items-center justify-center rounded-full text-[0.625rem]",
                     current
                       ? "bg-primary-foreground/25"
                       : done
@@ -313,7 +313,7 @@ export default function NewBookingPage() {
                     />
                     <div className="flex-1 rounded-xl bg-surface p-4">
                       <div className="micro">{t("dashboard.occupancy")}</div>
-                      <p className="mt-2 text-[0.6875rem] leading-relaxed text-muted-foreground">
+                      <p className="mt-2 text-[0.78125rem] leading-relaxed text-muted-foreground">
                         {locale === "bn"
                           ? "নির্বাচিত তারিখগুলোতে অকুপেন্সি এবং ভাড়ার প্রবণতা এখানে দেখানো হয়, যাতে দর দেওয়ার আগেই চাহিদার চিত্রটা বোঝা যায়।"
                           : "Occupancy and rate pressure for the selected window, so you can see the demand picture before you quote."}
@@ -364,7 +364,7 @@ export default function NewBookingPage() {
                           }
                           placeholder={t("bookings.wizard.searchGuests")}
                           aria-label={t("bookings.wizard.searchGuests")}
-                          className="h-7 w-[240px] rounded-full border border-border bg-card pr-2.5 pl-7 text-[0.6875rem] outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
+                          className="h-7 w-[240px] rounded-full border border-border bg-card pr-2.5 pl-7 text-[0.78125rem] outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
                         />
                       </div>
                       <Button
@@ -377,14 +377,14 @@ export default function NewBookingPage() {
                       </Button>
                     </div>
                     {guest && !guests.includes(guest) ? (
-                      <p className="pb-2 text-[0.625rem] text-muted-foreground">
+                      <p className="pb-2 text-[0.6875rem] text-muted-foreground">
                         {t("bookings.wizard.selectedGuest", {
                           name: guest.name[locale],
                         })}
                       </p>
                     ) : null}
                     {guests.length === 0 ? (
-                      <p className="rounded-lg border border-dashed border-border p-4 text-center text-[0.6875rem] text-muted-foreground">
+                      <p className="rounded-lg border border-dashed border-border p-4 text-center text-[0.78125rem] text-muted-foreground">
                         {t("bookings.wizard.noGuestMatch")}
                       </p>
                     ) : null}
@@ -406,10 +406,10 @@ export default function NewBookingPage() {
                             size={28}
                           />
                           <span className="min-w-0 flex-1">
-                            <span className="block truncate text-[0.6875rem] font-medium">
+                            <span className="block truncate text-[0.78125rem] font-medium">
                               {candidate.name[locale]}
                             </span>
-                            <span className="nums block truncate text-[0.625rem] text-muted-foreground">
+                            <span className="nums block truncate text-[0.6875rem] text-muted-foreground">
                               {candidate.phone}
                             </span>
                           </span>
@@ -451,7 +451,7 @@ export default function NewBookingPage() {
                           />
                           <span className="flex items-center gap-1.5">
                             <BedDouble className="size-3 text-muted-foreground" />
-                            <span className="text-[0.6875rem] font-medium">
+                            <span className="text-[0.78125rem] font-medium">
                               {t(`rooms.types.${type.id}` as never)}
                             </span>
                             <StatusTag
@@ -469,10 +469,10 @@ export default function NewBookingPage() {
                             <span className="nums text-sm font-medium">
                               {money.format(type.baseRate)}
                             </span>
-                            <span className="text-[0.625rem] text-muted-foreground">
+                            <span className="text-[0.6875rem] text-muted-foreground">
                               /{t("common.night")}
                             </span>
-                            <span className="ml-auto flex items-center gap-1 text-[0.625rem] text-muted-foreground">
+                            <span className="ml-auto flex items-center gap-1 text-[0.6875rem] text-muted-foreground">
                               <Users className="size-2.5" />
                               {tooSmall
                                 ? t("bookings.wizard.upToAdults", {
@@ -520,10 +520,10 @@ export default function NewBookingPage() {
                           >
                             {on ? <Check className="size-2.5" /> : null}
                           </span>
-                          <span className="flex-1 truncate text-[0.6875rem]">
+                          <span className="flex-1 truncate text-[0.78125rem]">
                             {extra.label[locale]}
                           </span>
-                          <span className="nums text-[0.6875rem] font-medium">
+                          <span className="nums text-[0.78125rem] font-medium">
                             {money.format(price)}
                           </span>
                         </button>
@@ -555,7 +555,7 @@ export default function NewBookingPage() {
                         )}
                       >
                         <CreditCard className="size-3.5 text-muted-foreground" />
-                        <span className="text-[0.6875rem]">
+                        <span className="text-[0.78125rem]">
                           {t(`finance.methods.${id}` as never)}
                         </span>
                       </button>
@@ -582,7 +582,7 @@ export default function NewBookingPage() {
                         {t("bookings.bookingConfirmed")}
                       </p>
                       {booked ? (
-                        <p className="nums mt-1 text-xs font-medium">
+                        <p className="nums mt-1 text-[0.8125rem] font-medium">
                           {booked.code} ·{" "}
                           {t("bookings.wizard.roomNumber", {
                             number: digits(room?.number ?? ""),
@@ -590,7 +590,7 @@ export default function NewBookingPage() {
                           · {t(`rooms.types.${booked.roomTypeId}` as never)}
                         </p>
                       ) : null}
-                      <p className="mt-1 text-[0.6875rem] text-muted-foreground">
+                      <p className="mt-1 text-[0.78125rem] text-muted-foreground">
                         {t("bookings.confirmationSent", {
                           channel: "WhatsApp",
                         })}
@@ -598,7 +598,7 @@ export default function NewBookingPage() {
                     </div>
                     <div className="flex items-center gap-1.5">
                       <Sparkles className="size-3 text-primary" />
-                      <span className="text-[0.625rem] text-muted-foreground">
+                      <span className="text-[0.6875rem] text-muted-foreground">
                         {locale === "bn"
                           ? "এআই এজেন্ট নিশ্চিতকরণ ও পেমেন্ট লিংক পাঠিয়ে দিয়েছে"
                           : "The AI agent has sent the confirmation and payment link"}
@@ -647,7 +647,7 @@ export default function NewBookingPage() {
                   seed={guest.avatarSeed}
                   size={26}
                 />
-                <span className="truncate text-[0.6875rem] font-medium">
+                <span className="truncate text-[0.78125rem] font-medium">
                   {guest.name[locale]}
                 </span>
               </div>
@@ -658,7 +658,7 @@ export default function NewBookingPage() {
             {roomType ? (
               <div className="flex items-center gap-2 rounded-lg bg-surface p-2.5">
                 <BedDouble className="size-3.5 text-muted-foreground" />
-                <span className="min-w-0 truncate text-[0.6875rem] font-medium">
+                <span className="min-w-0 truncate text-[0.78125rem] font-medium">
                   {t(`rooms.types.${roomType.id}` as never)}
                   {room ? (
                     <span className="nums font-normal text-muted-foreground">
@@ -670,7 +670,7 @@ export default function NewBookingPage() {
                     </span>
                   ) : null}
                 </span>
-                <span className="nums ml-auto text-[0.6875rem]">
+                <span className="nums ml-auto text-[0.78125rem]">
                   {money.format(roomType.baseRate)}
                 </span>
               </div>
@@ -678,7 +678,7 @@ export default function NewBookingPage() {
               <Placeholder icon={<BedDouble />} label={t("common.room")} />
             )}
 
-            <div className="flex items-center gap-2 rounded-lg bg-surface p-2.5 text-[0.6875rem]">
+            <div className="flex items-center gap-2 rounded-lg bg-surface p-2.5 text-[0.78125rem]">
               <Users className="size-3.5 text-muted-foreground" />
               <span className="nums">{party}</span>
               {source === "walkIn" ? (
@@ -692,14 +692,14 @@ export default function NewBookingPage() {
               <div className="rounded-lg bg-surface p-2.5">
                 <div className="flex items-center justify-between">
                   <span className="micro">{t("bookings.checkInDate")}</span>
-                  <span className="nums text-[0.6875rem]">
+                  <span className="nums text-[0.78125rem]">
                     {date(range.from)}
                   </span>
                 </div>
                 {range.to ? (
                   <div className="mt-1.5 flex items-center justify-between">
                     <span className="micro">{t("bookings.checkOutDate")}</span>
-                    <span className="nums text-[0.6875rem]">
+                    <span className="nums text-[0.78125rem]">
                       {date(range.to)}
                     </span>
                   </div>
@@ -799,7 +799,7 @@ function Stepper({
   const { t, num } = useLocale()
   return (
     <div className="flex items-center gap-2 rounded-lg bg-card px-2.5 py-1.5">
-      <span className="flex-1 text-[0.6875rem]">{label}</span>
+      <span className="flex-1 text-[0.78125rem]">{label}</span>
       <Button
         variant="ghost"
         size="icon-xs"
@@ -810,7 +810,7 @@ function Stepper({
         <Minus />
       </Button>
       <span
-        className="nums w-5 text-center text-xs font-medium"
+        className="nums w-5 text-center text-[0.8125rem] font-medium"
         aria-live="polite"
       >
         {num(value)}
@@ -840,13 +840,13 @@ function Line({
   return (
     <div className="flex items-baseline justify-between">
       <span
-        className={cn("text-[0.6875rem]", muted && "text-muted-foreground")}
+        className={cn("text-[0.78125rem]", muted && "text-muted-foreground")}
       >
         {label}
       </span>
       <span
         className={cn(
-          "nums text-[0.6875rem]",
+          "nums text-[0.78125rem]",
           muted && "text-muted-foreground"
         )}
       >
@@ -875,7 +875,7 @@ function Placeholder({
   return (
     <div className="flex items-center gap-2 rounded-lg border border-dashed border-border p-2.5 text-muted-foreground">
       <span className="[&_svg]:size-3.5">{icon}</span>
-      <span className="text-[0.6875rem]">{label}</span>
+      <span className="text-[0.78125rem]">{label}</span>
     </div>
   )
 }

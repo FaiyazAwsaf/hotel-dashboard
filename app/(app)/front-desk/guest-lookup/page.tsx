@@ -66,7 +66,7 @@ export default function GuestLookupPage() {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder={t("frontDesk.lookupPlaceholder")}
-            className="h-10 w-full rounded-xl border border-border bg-card pr-3 pl-9 text-xs outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
+            className="h-10 w-full rounded-xl border border-border bg-card pr-3 pl-9 text-[0.8125rem] outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
           />
         </div>
       </div>
@@ -98,17 +98,17 @@ export default function GuestLookupPage() {
                   size={28}
                 />
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[0.6875rem] font-medium">
+                  <span className="block truncate text-[0.78125rem] font-medium">
                     {guest.name[locale]}
                   </span>
-                  <span className="nums block truncate text-[0.625rem] text-muted-foreground">
+                  <span className="nums block truncate text-[0.6875rem] text-muted-foreground">
                     {guest.email} · {guest.phone}
                   </span>
                 </span>
                 <StatusTag hue={TIER_HUE[guest.tier]} dot>
                   {t(`crm.tiers.${guest.tier}` as never)}
                 </StatusTag>
-                <span className="nums w-20 shrink-0 text-right text-[0.625rem] text-muted-foreground">
+                <span className="nums w-20 shrink-0 text-right text-[0.6875rem] text-muted-foreground">
                   {money.compact(guest.lifetimeValue)}
                 </span>
               </button>
@@ -140,10 +140,10 @@ export default function GuestLookupPage() {
                     size={48}
                   />
                   <div className="text-center">
-                    <div className="text-xs font-medium">
+                    <div className="text-[0.8125rem] font-medium">
                       {selected.name[locale]}
                     </div>
-                    <div className="text-[0.625rem] text-muted-foreground">
+                    <div className="text-[0.6875rem] text-muted-foreground">
                       {selected.nationality[locale]}
                     </div>
                   </div>
@@ -198,13 +198,13 @@ export default function GuestLookupPage() {
                         className="flex items-center gap-2 rounded-md bg-surface px-2 py-1.5"
                       >
                         <BedDouble className="size-3 shrink-0 text-muted-foreground" />
-                        <span className="nums truncate text-[0.625rem]">
+                        <span className="nums truncate text-[0.6875rem]">
                           {stay.code}
                         </span>
-                        <span className="nums text-[0.625rem] text-muted-foreground">
+                        <span className="nums text-[0.6875rem] text-muted-foreground">
                           {date(stay.checkIn)}
                         </span>
-                        <span className="nums ml-auto text-[0.625rem] font-medium">
+                        <span className="nums ml-auto text-[0.6875rem] font-medium">
                           {money.compact(stay.total)}
                         </span>
                       </div>
@@ -239,7 +239,7 @@ function Tile({ label, value }: { label: string; value: string }) {
 
 function Row({ icon, value }: { icon: React.ReactNode; value: string }) {
   return (
-    <div className="flex items-center gap-2 text-[0.6875rem] text-muted-foreground">
+    <div className="flex items-center gap-2 text-[0.78125rem] text-muted-foreground">
       {icon}
       <span className="nums truncate">{value}</span>
     </div>

@@ -53,10 +53,10 @@ export function GatePassCard({
           size={36}
         />
         <div className="min-w-0">
-          <div className="truncate text-xs font-medium">
+          <div className="truncate text-[0.8125rem] font-medium">
             {visitor.name[locale]}
           </div>
-          <div className="truncate text-[0.625rem] text-muted-foreground">
+          <div className="truncate text-[0.6875rem] text-muted-foreground">
             {visitor.company[locale]}
           </div>
         </div>
@@ -81,7 +81,7 @@ export function GatePassCard({
       {vehicle ? (
         <div className="mt-2 flex items-center gap-1.5 rounded-md bg-surface px-2 py-1.5">
           <Car className="size-3 text-muted-foreground" />
-          <span className="nums truncate text-[0.625rem]">
+          <span className="nums truncate text-[0.6875rem]">
             {vehicle.plate[locale]}
           </span>
         </div>
@@ -109,7 +109,7 @@ function PassField({ label, value }: { label: string; value: string }) {
   return (
     <div>
       <div className="micro">{label}</div>
-      <div className="nums mt-0.5 truncate text-[0.6875rem]">{value}</div>
+      <div className="nums mt-0.5 truncate text-[0.78125rem]">{value}</div>
     </div>
   )
 }

@@ -158,7 +158,7 @@ export default function NotificationsPage() {
                         key={key}
                         className="flex items-center gap-2 rounded-lg bg-surface px-2.5 py-2"
                       >
-                        <span className="flex-1 truncate text-[0.6875rem]">
+                        <span className="flex-1 truncate text-[0.78125rem]">
                           {row.label[locale]}
                         </span>
                         <Switch

@@ -72,7 +72,7 @@ export default function StockPage() {
         cell: ({ row }) => (
           <span className="flex items-center justify-end gap-1.5">
             {num(row.original.onHand)}
-            <span className="text-[0.625rem] text-muted-foreground">
+            <span className="text-[0.6875rem] text-muted-foreground">
               {row.original.unit[locale]}
             </span>
           </span>
@@ -231,7 +231,7 @@ export default function StockPage() {
           <TriangleAlert />
           {t("inventory.reorderLow")}
           {toReorder.length > 0 ? (
-            <span className="nums rounded-full bg-muted px-1.5 text-[0.625rem] text-muted-foreground">
+            <span className="nums rounded-full bg-muted px-1.5 text-[0.6875rem] text-muted-foreground">
               {num(toReorder.length)}
             </span>
           ) : null}

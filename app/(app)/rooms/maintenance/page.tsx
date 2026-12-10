@@ -71,7 +71,7 @@ export default function MaintenancePage() {
             <span className="flex items-center gap-1.5">
               <StatusTag hue="slate">{row.original.area[locale]}</StatusTag>
               {room ? (
-                <span className="nums text-[0.625rem] text-muted-foreground">
+                <span className="nums text-[0.6875rem] text-muted-foreground">
                   {num(Number(room.number), { useGrouping: false })}
                 </span>
               ) : null}

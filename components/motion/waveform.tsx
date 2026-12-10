@@ -86,7 +86,7 @@ export function Meter({
   return (
     <div data-slot="meter" className={cn("flex items-center gap-2", className)}>
       {label ? (
-        <span className="shrink-0 text-[0.625rem] text-muted-foreground">
+        <span className="shrink-0 text-[0.6875rem] text-muted-foreground">
           {label}
         </span>
       ) : null}
@@ -98,7 +98,7 @@ export function Meter({
           style={{ background: color }}
         />
       </div>
-      <span className="nums shrink-0 text-[0.625rem] text-muted-foreground tabular-nums">
+      <span className="nums shrink-0 text-[0.6875rem] text-muted-foreground tabular-nums">
         {Math.round(value * 100)}%
       </span>
     </div>

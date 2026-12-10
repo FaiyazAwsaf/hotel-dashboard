@@ -103,7 +103,7 @@ export default function BookingCalendarPage() {
           </button>
           <button
             onClick={() => setMonth(startOfMonth(demoToday()))}
-            className="px-2 text-[0.6875rem] font-medium"
+            className="px-2 text-[0.78125rem] font-medium"
           >
             {t("common.today")}
           </button>
@@ -162,7 +162,7 @@ export default function BookingCalendarPage() {
                     <span className="flex items-center gap-1.5">
                       <span
                         className={cn(
-                          "nums flex size-5 items-center justify-center rounded-full text-[0.6875rem]",
+                          "nums flex size-5 items-center justify-center rounded-full text-[0.78125rem]",
                           isToday
                             ? "bg-primary font-medium text-primary-foreground"
                             : outside
@@ -173,7 +173,7 @@ export default function BookingCalendarPage() {
                         {num(day.getUTCDate(), { useGrouping: false })}
                       </span>
                       {arrivals.length > 0 ? (
-                        <span className="nums text-[0.5625rem] text-muted-foreground">
+                        <span className="nums text-[0.625rem] text-muted-foreground">
                           {money.compact(revenue)}
                         </span>
                       ) : null}
@@ -185,7 +185,7 @@ export default function BookingCalendarPage() {
                         <span
                           key={reservation.id}
                           style={{ ["--tag" as string]: HUE_VAR[hue] }}
-                          className="bar-tint flex items-center gap-1 truncate rounded px-1.5 py-0.5 text-[0.625rem]"
+                          className="bar-tint flex items-center gap-1 truncate rounded px-1.5 py-0.5 text-[0.6875rem]"
                         >
                           <span className="truncate">
                             {guest?.name[locale] ?? reservation.code}
@@ -194,7 +194,7 @@ export default function BookingCalendarPage() {
                       )
                     })}
                     {arrivals.length > 3 ? (
-                      <span className="nums px-1 text-[0.5625rem] text-muted-foreground">
+                      <span className="nums px-1 text-[0.625rem] text-muted-foreground">
                         +{num(arrivals.length - 3)} {t("common.more")}
                       </span>
                     ) : null}
@@ -217,14 +217,14 @@ export default function BookingCalendarPage() {
             >
               <div className="flex w-[280px] flex-col">
                 <div className="flex items-center justify-between border-b border-[var(--hairline)] px-3 py-2.5">
-                  <span className="text-xs font-medium">
+                  <span className="text-[0.8125rem] font-medium">
                     {date(selected, {
                       weekday: "long",
                       day: "numeric",
                       month: "short",
                     })}
                   </span>
-                  <span className="nums rounded-full bg-muted px-1.5 text-[0.625rem] text-muted-foreground">
+                  <span className="nums rounded-full bg-muted px-1.5 text-[0.6875rem] text-muted-foreground">
                     {num(selectedList.length)}
                   </span>
                 </div>
@@ -237,7 +237,7 @@ export default function BookingCalendarPage() {
                         className="mb-1.5 rounded-lg bg-surface p-2.5"
                       >
                         <div className="flex items-center gap-2">
-                          <span className="truncate text-[0.6875rem] font-medium">
+                          <span className="truncate text-[0.78125rem] font-medium">
                             {guest?.name[locale]}
                           </span>
                           <StatusTag
@@ -249,7 +249,7 @@ export default function BookingCalendarPage() {
                             )}
                           </StatusTag>
                         </div>
-                        <div className="nums mt-1 flex items-center gap-2 text-[0.625rem] text-muted-foreground">
+                        <div className="nums mt-1 flex items-center gap-2 text-[0.6875rem] text-muted-foreground">
                           <span>{reservation.code}</span>
                           <span>
                             {num(reservation.nights)} {t("common.nights")}
@@ -262,7 +262,7 @@ export default function BookingCalendarPage() {
                     )
                   })}
                   {selectedList.length === 0 ? (
-                    <p className="p-4 text-center text-[0.6875rem] text-muted-foreground">
+                    <p className="p-4 text-center text-[0.78125rem] text-muted-foreground">
                       {t("common.noResults")}
                     </p>
                   ) : null}

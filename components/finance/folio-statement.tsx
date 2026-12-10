@@ -28,7 +28,7 @@ function FolioStatement({ folio }: { folio: Folio }) {
   const credits = charges - folio.balance
 
   return (
-    <div className="flex flex-col gap-5 text-xs">
+    <div className="flex flex-col gap-5 text-[0.8125rem]">
       <div className="grid grid-cols-2 gap-4">
         <div className="min-w-0">
           <div className="micro pb-1">{t("common.guest")}</div>
@@ -115,7 +115,7 @@ function FolioStatement({ folio }: { folio: Folio }) {
         </div>
       </div>
 
-      <p className="text-[0.625rem] text-muted-foreground">
+      <p className="text-[0.6875rem] text-muted-foreground">
         {t("finance.folio.statementNote")}
       </p>
     </div>

@@ -37,7 +37,7 @@ export default function AuditLogPage() {
                 <span className="block truncate font-medium">
                   {actor?.name[locale]}
                 </span>
-                <span className="block truncate text-[0.625rem] text-muted-foreground">
+                <span className="block truncate text-[0.6875rem] text-muted-foreground">
                   {actor?.role[locale]}
                 </span>
               </span>

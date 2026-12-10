@@ -25,7 +25,7 @@ export default function ForgotPasswordPage() {
     >
       <Link
         href="/login"
-        className="mb-4 inline-flex items-center gap-1 text-[0.6875rem] text-muted-foreground transition-colors hover:text-foreground"
+        className="mb-4 inline-flex items-center gap-1 text-[0.78125rem] text-muted-foreground transition-colors hover:text-foreground"
       >
         <ArrowLeft className="size-3" />
         {t("auth.signIn")}
@@ -33,7 +33,7 @@ export default function ForgotPasswordPage() {
       <h1 className="text-xl font-medium tracking-tight">
         {t("auth.forgotTitle")}
       </h1>
-      <p className="mt-1 text-[0.6875rem] text-muted-foreground">
+      <p className="mt-1 text-[0.78125rem] text-muted-foreground">
         {t("auth.forgotSubtitle")}
       </p>
       <label className="mt-5 grid gap-1">
@@ -41,7 +41,7 @@ export default function ForgotPasswordPage() {
         <input
           type="email"
           defaultValue="adib@uvtr-hotel.demo"
-          className="h-8 rounded-md border border-border bg-card px-2.5 text-xs outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
+          className="h-8 rounded-md border border-border bg-card px-2.5 text-[0.8125rem] outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
         />
       </label>
       <Button type="submit" size="lg" className="mt-4 w-full justify-center">

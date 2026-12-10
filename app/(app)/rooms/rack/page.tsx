@@ -135,7 +135,7 @@ export default function RoomRackPage() {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder={t("common.search")}
-            className="h-7 w-[168px] rounded-full border border-border bg-card pr-2.5 pl-7 text-[0.6875rem] outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
+            className="h-7 w-[168px] rounded-full border border-border bg-card pr-2.5 pl-7 text-[0.78125rem] outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
           />
         </div>
         <Button variant="outline" size="sm">
@@ -186,7 +186,7 @@ export default function RoomRackPage() {
             >
               <ChevronLeft className="size-3" />
             </button>
-            <span className="nums px-1.5 text-[0.6875rem] font-medium">
+            <span className="nums px-1.5 text-[0.78125rem] font-medium">
               {date(month, { month: "long", year: "numeric" })}
             </span>
             <button
@@ -212,7 +212,7 @@ export default function RoomRackPage() {
             <span className="nums ml-0.5 opacity-70">{num(type.count)}</span>
           </StatusTag>
         ))}
-        <span className="ml-auto text-[0.625rem] text-muted-foreground">
+        <span className="ml-auto text-[0.6875rem] text-muted-foreground">
           {locale === "bn"
             ? "বুকিং টেনে অন্য কক্ষ বা তারিখে সরান"
             : "Drag a booking to another room or date"}

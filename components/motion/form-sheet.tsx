@@ -397,7 +397,7 @@ export function FormSheetDate({
           aria-invalid={field["aria-invalid"]}
           aria-describedby={field["aria-describedby"]}
           className={cn(
-            "flex h-7 w-full items-center gap-1.5 rounded-md border border-input bg-input/20 px-2 text-left text-xs/relaxed transition-colors outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30 aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 dark:bg-input/30 dark:hover:bg-input/50",
+            "flex h-7 w-full items-center gap-1.5 rounded-md border border-input bg-input/20 px-2 text-left text-[0.8125rem]/relaxed transition-colors outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30 aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 dark:bg-input/30 dark:hover:bg-input/50",
             !value && "text-muted-foreground"
           )}
         >

@@ -60,7 +60,7 @@ export default function PropertiesPage() {
                   title={
                     <span className="flex items-center gap-2">
                       <span
-                        className="flex size-6 items-center justify-center rounded-md text-[0.625rem] font-semibold"
+                        className="flex size-6 items-center justify-center rounded-md text-[0.6875rem] font-semibold"
                         style={{
                           background: `color-mix(in oklch, ${HUE_VAR[entry.tenant.hue]} 16%, transparent)`,
                           color: HUE_VAR[entry.tenant.hue],
@@ -121,7 +121,7 @@ export default function PropertiesPage() {
                     color={entry.color}
                     className="mt-2"
                   />
-                  <div className="mt-3 flex items-center gap-1.5 text-[0.625rem] text-muted-foreground">
+                  <div className="mt-3 flex items-center gap-1.5 text-[0.6875rem] text-muted-foreground">
                     <Building2 className="size-3" />
                     {entry.tenant.currency} · {entry.tenant.timezone}
                   </div>
@@ -139,7 +139,7 @@ function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-lg bg-surface p-2">
       <div className="micro">{label}</div>
-      <div className="nums mt-1 text-[0.6875rem] font-medium">{value}</div>
+      <div className="nums mt-1 text-[0.78125rem] font-medium">{value}</div>
     </div>
   )
 }

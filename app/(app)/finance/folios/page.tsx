@@ -81,14 +81,14 @@ export default function FoliosPage() {
                     size={24}
                   />
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[0.6875rem] font-medium">
+                    <span className="block truncate text-[0.78125rem] font-medium">
                       {folioGuest?.name[locale]}
                     </span>
-                    <span className="nums block truncate text-[0.625rem] text-muted-foreground">
+                    <span className="nums block truncate text-[0.6875rem] text-muted-foreground">
                       {folio.number}
                     </span>
                   </span>
-                  <span className="nums shrink-0 text-[0.6875rem] font-medium">
+                  <span className="nums shrink-0 text-[0.78125rem] font-medium">
                     {money.compact(folio.balance)}
                   </span>
                 </button>
@@ -127,7 +127,7 @@ export default function FoliosPage() {
                 bodyClassName="min-h-0 flex flex-col"
               >
                 <ScrollFade className="min-h-0 flex-1">
-                  <table className="w-full text-xs">
+                  <table className="w-full text-[0.8125rem]">
                     <thead>
                       <tr className="border-b border-[var(--hairline)]">
                         <th className="micro py-2 text-left">
@@ -212,11 +212,16 @@ function Row({
 }) {
   return (
     <div className="flex items-baseline justify-between">
-      <span className={cn("text-[0.6875rem]", muted && "text-muted-foreground")}>
+      <span
+        className={cn("text-[0.78125rem]", muted && "text-muted-foreground")}
+      >
         {label}
       </span>
       <span
-        className={cn("nums text-[0.6875rem]", muted && "text-muted-foreground")}
+        className={cn(
+          "nums text-[0.78125rem]",
+          muted && "text-muted-foreground"
+        )}
       >
         {value}
       </span>

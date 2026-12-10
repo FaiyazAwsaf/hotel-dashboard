@@ -108,7 +108,7 @@ export default function ReportsPage() {
                     color={CHART_COLORS[index % CHART_COLORS.length]}
                     className="mt-3"
                   />
-                  <div className="mt-3 flex items-center gap-2 text-[0.625rem] text-muted-foreground">
+                  <div className="mt-3 flex items-center gap-2 text-[0.6875rem] text-muted-foreground">
                     <Clock className="size-2.5" />
                     {report.schedule[locale]}
                     <Button

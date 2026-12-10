@@ -49,10 +49,10 @@ export function Panel({
         <header className="flex items-start justify-between gap-3 px-4 pt-3.5 pb-2">
           <div className="min-w-0">
             {title ? (
-              <h3 className="truncate text-xs font-medium">{title}</h3>
+              <h3 className="truncate text-[0.9375rem] font-bold">{title}</h3>
             ) : null}
             {subtitle ? (
-              <p className="mt-0.5 truncate text-[0.6875rem] text-muted-foreground">
+              <p className="mt-0.5 truncate text-[0.78125rem] text-muted-foreground">
                 {subtitle}
               </p>
             ) : null}
@@ -107,9 +107,11 @@ export function PageHeader({
       )}
     >
       <div className="min-w-0">
-        <h1 className="truncate text-xl font-medium tracking-tight">{title}</h1>
+        <h1 className="truncate text-[1.375rem] leading-tight font-semibold tracking-[-0.02em]">
+          {title}
+        </h1>
         {subtitle ? (
-          <p className="mt-0.5 truncate text-[0.6875rem] text-muted-foreground">
+          <p className="mt-0.5 truncate text-[0.78125rem] text-muted-foreground">
             {subtitle}
           </p>
         ) : null}
@@ -145,9 +147,11 @@ export function EmptyState({
           {icon}
         </div>
       ) : null}
-      <p className="text-xs font-medium">{title}</p>
+      <p className="text-[0.8125rem] font-medium">{title}</p>
       {hint ? (
-        <p className="max-w-[34ch] text-[0.6875rem] text-muted-foreground">{hint}</p>
+        <p className="max-w-[34ch] text-[0.78125rem] text-muted-foreground">
+          {hint}
+        </p>
       ) : null}
     </div>
   )

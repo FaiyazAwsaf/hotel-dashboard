@@ -85,7 +85,7 @@ export default function LoyaltyPage() {
               >
                 <div className="flex items-baseline gap-2 pt-1">
                   <span className="figure text-xl">{num(tier.count)}</span>
-                  <span className="nums text-[0.625rem] text-muted-foreground">
+                  <span className="nums text-[0.6875rem] text-muted-foreground">
                     {money.compact(tier.value)}
                   </span>
                 </div>
@@ -101,10 +101,10 @@ export default function LoyaltyPage() {
                           seed={guest.avatarSeed}
                           size={20}
                         />
-                        <span className="truncate text-[0.625rem]">
+                        <span className="truncate text-[0.6875rem]">
                           {guest.name[locale]}
                         </span>
-                        <span className="nums ml-auto text-[0.625rem] text-muted-foreground">
+                        <span className="nums ml-auto text-[0.6875rem] text-muted-foreground">
                           {money.compact(guest.lifetimeValue)}
                         </span>
                       </div>

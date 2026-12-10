@@ -185,8 +185,10 @@ export default function InboxPage() {
       <aside className="flex w-[11.625rem] shrink-0 flex-col border-r border-[var(--hairline)] bg-surface">
         <div className="flex h-11 items-center gap-2 border-b border-[var(--hairline)] px-3">
           <InboxIcon className="size-3.5 text-muted-foreground" />
-          <span className="text-xs font-medium">{t("inbox.title")}</span>
-          <span className="nums ml-auto rounded-full bg-muted px-1.5 text-[0.625rem] text-muted-foreground">
+          <span className="text-[0.8125rem] font-medium">
+            {t("inbox.title")}
+          </span>
+          <span className="nums ml-auto rounded-full bg-muted px-1.5 text-[0.6875rem] text-muted-foreground">
             {num(data.conversations.length)}
           </span>
         </div>
@@ -194,7 +196,7 @@ export default function InboxPage() {
           <button
             onClick={() => setChannel("all")}
             className={cn(
-              "flex h-7 w-full items-center gap-2 rounded-md px-2 text-[0.6875rem] transition-colors",
+              "flex h-7 w-full items-center gap-2 rounded-md px-2 text-[0.78125rem] transition-colors",
               channel === "all"
                 ? "bg-sidebar-accent font-medium"
                 : "text-muted-foreground hover:bg-sidebar-accent hover:text-foreground"
@@ -211,7 +213,7 @@ export default function InboxPage() {
               key={id}
               onClick={() => setChannel(id)}
               className={cn(
-                "flex h-7 w-full items-center gap-2 rounded-md px-2 text-[0.6875rem] transition-colors",
+                "flex h-7 w-full items-center gap-2 rounded-md px-2 text-[0.78125rem] transition-colors",
                 channel === id
                   ? "bg-sidebar-accent font-medium"
                   : "text-muted-foreground hover:bg-sidebar-accent hover:text-foreground"
@@ -223,7 +225,7 @@ export default function InboxPage() {
               <span className="flex-1 truncate text-left">
                 {t(`inbox.channels.${id}` as never)}
               </span>
-              <span className="nums text-[0.625rem] opacity-70">
+              <span className="nums text-[0.6875rem] opacity-70">
                 {num(channelCounts.get(id) ?? 0)}
               </span>
             </button>
@@ -242,7 +244,7 @@ export default function InboxPage() {
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
                   placeholder={t("common.search")}
-                  className="h-7 w-full rounded-full border border-border bg-card pr-2.5 pl-7 text-[0.6875rem] outline-none focus-visible:border-ring"
+                  className="h-7 w-full rounded-full border border-border bg-card pr-2.5 pl-7 text-[0.78125rem] outline-none focus-visible:border-ring"
                 />
               </div>
             </div>
@@ -296,10 +298,10 @@ export default function InboxPage() {
               <header className="flex h-11 shrink-0 items-center gap-2 border-b border-[var(--hairline)] px-3">
                 <ChannelBadge channel={active.channel} size={22} />
                 <div className="min-w-0">
-                  <div className="truncate text-xs font-medium">
+                  <div className="truncate text-[0.8125rem] font-medium">
                     {guest.name[locale]}
                   </div>
-                  <div className="truncate text-[0.625rem] text-muted-foreground">
+                  <div className="truncate text-[0.6875rem] text-muted-foreground">
                     {active.subject[locale]}
                   </div>
                 </div>
@@ -311,7 +313,7 @@ export default function InboxPage() {
                         autopilotOn ? "text-primary" : "text-muted-foreground"
                       )}
                     />
-                    <span className="text-[0.625rem] whitespace-nowrap">
+                    <span className="text-[0.6875rem] whitespace-nowrap">
                       {autopilotOn
                         ? t("inbox.autopilotOn")
                         : t("inbox.autopilotOff")}
@@ -364,7 +366,7 @@ export default function InboxPage() {
                       >
                         <Bot className="size-3 text-primary" />
                         <ThinkingDots />
-                        <span className="text-[0.625rem] text-muted-foreground">
+                        <span className="text-[0.6875rem] text-muted-foreground">
                           {t("inbox.typing")}
                         </span>
                       </motion.div>
@@ -379,7 +381,7 @@ export default function InboxPage() {
                   {autopilotOn ? (
                     <div className="mb-2 flex items-center gap-2 rounded-lg bg-primary/8 px-2.5 py-1.5">
                       <Sparkles className="size-3 shrink-0 text-primary" />
-                      <span className="truncate text-[0.625rem] text-muted-foreground">
+                      <span className="truncate text-[0.6875rem] text-muted-foreground">
                         {t("inbox.autopilotOn")} ·{" "}
                         {t("inbox.slaBreach", {
                           time: duration(active.slaSeconds),
@@ -405,7 +407,7 @@ export default function InboxPage() {
                       }}
                       rows={1}
                       placeholder={t("inbox.replyPlaceholder")}
-                      className="max-h-24 min-h-7 flex-1 resize-none bg-transparent px-2 py-1.5 text-xs outline-none placeholder:text-muted-foreground"
+                      className="max-h-24 min-h-7 flex-1 resize-none bg-transparent px-2 py-1.5 text-[0.8125rem] outline-none placeholder:text-muted-foreground"
                     />
                     <Button type="submit" size="icon" disabled={!draft.trim()}>
                       <ArrowUp />
@@ -433,7 +435,7 @@ export default function InboxPage() {
             {guest ? (
               <ScrollFade className="h-full border-l border-[var(--hairline)] bg-surface">
                 <div className="flex h-11 items-center border-b border-[var(--hairline)] px-3">
-                  <span className="text-xs font-medium">
+                  <span className="text-[0.8125rem] font-medium">
                     {t("inbox.guest360")}
                   </span>
                 </div>
@@ -444,10 +446,10 @@ export default function InboxPage() {
                     size={44}
                   />
                   <div className="text-center">
-                    <div className="text-xs font-medium">
+                    <div className="text-[0.8125rem] font-medium">
                       {guest.name[locale]}
                     </div>
-                    <div className="text-[0.625rem] text-muted-foreground">
+                    <div className="text-[0.6875rem] text-muted-foreground">
                       {guest.nationality[locale]} · {guest.phone}
                     </div>
                   </div>
@@ -502,16 +504,16 @@ export default function InboxPage() {
                         className="flex items-center gap-2 rounded-md bg-card px-2 py-1.5 ring-1 ring-foreground/[0.06]"
                       >
                         <BedDouble className="size-3 shrink-0 text-muted-foreground" />
-                        <span className="nums truncate text-[0.625rem]">
+                        <span className="nums truncate text-[0.6875rem]">
                           {reservation.code}
                         </span>
-                        <span className="nums ml-auto shrink-0 text-[0.625rem] text-muted-foreground">
+                        <span className="nums ml-auto shrink-0 text-[0.6875rem] text-muted-foreground">
                           {money.compact(reservation.total)}
                         </span>
                       </div>
                     ))}
                     {guestStays.length === 0 ? (
-                      <span className="text-[0.625rem] text-muted-foreground">
+                      <span className="text-[0.6875rem] text-muted-foreground">
                         {t("common.none")}
                       </span>
                     ) : null}
@@ -567,17 +569,17 @@ function ThreadRow({
         <div className="flex items-baseline gap-2">
           <span
             className={cn(
-              "truncate text-[0.6875rem]",
+              "truncate text-[0.78125rem]",
               conversation.unread > 0 ? "font-semibold" : "font-medium"
             )}
           >
             {guestName}
           </span>
-          <span className="ml-auto shrink-0 text-[0.625rem] whitespace-nowrap text-muted-foreground">
+          <span className="ml-auto shrink-0 text-[0.6875rem] whitespace-nowrap text-muted-foreground">
             {relative(conversation.updatedAt)}
           </span>
         </div>
-        <div className="truncate text-[0.625rem] text-muted-foreground">
+        <div className="truncate text-[0.6875rem] text-muted-foreground">
           {conversation.subject[locale]}
         </div>
         <div className="mt-1 flex items-center gap-1.5">
@@ -592,12 +594,12 @@ function ThreadRow({
             <StatusTag hue="green">{t("inbox.resolved" as never)}</StatusTag>
           )}
           {conversation.slaSeconds < 3600 ? (
-            <span className="nums text-[0.5625rem] text-[var(--warning)]">
+            <span className="nums text-[0.625rem] text-[var(--warning)]">
               {duration(conversation.slaSeconds)}
             </span>
           ) : null}
           {conversation.unread > 0 ? (
-            <span className="nums ml-auto flex size-4 items-center justify-center rounded-full bg-primary text-[0.5625rem] font-medium text-primary-foreground">
+            <span className="nums ml-auto flex size-4 items-center justify-center rounded-full bg-primary text-[0.625rem] font-medium text-primary-foreground">
               {num(conversation.unread)}
             </span>
           ) : null}
@@ -633,7 +635,7 @@ function MessageBubble({
 
   if (isSystem) {
     return (
-      <div className="self-center rounded-full bg-muted px-2.5 py-1 text-[0.625rem] text-muted-foreground">
+      <div className="self-center rounded-full bg-muted px-2.5 py-1 text-[0.6875rem] text-muted-foreground">
         {message.body[locale]}
       </div>
     )
@@ -651,7 +653,7 @@ function MessageBubble({
     >
       <div
         className={cn(
-          "rounded-xl px-3 py-2 text-xs leading-relaxed",
+          "rounded-xl px-3 py-2 text-[0.8125rem] leading-relaxed",
           fromGuest
             ? "rounded-tl-sm bg-card ring-1 ring-foreground/[0.08]"
             : isAi
@@ -681,12 +683,12 @@ function MessageBubble({
 
       <div className="flex items-center gap-1.5 px-1">
         {isAi ? (
-          <span className="flex items-center gap-1 text-[0.5625rem] text-primary">
+          <span className="flex items-center gap-1 text-[0.625rem] text-primary">
             <Bot className="size-2.5" />
             {t("common.ai" as never)}
           </span>
         ) : null}
-        <span className="nums text-[0.5625rem] text-muted-foreground">
+        <span className="nums text-[0.625rem] text-muted-foreground">
           {time(message.at)}
         </span>
         {message.confidence !== undefined ? (
@@ -729,7 +731,7 @@ function AttachmentCard({
       >
         <div className="flex items-center gap-1.5 bg-[color-mix(in_oklch,var(--success)_12%,transparent)] px-3 py-1.5">
           <CalendarCheck className="size-3 text-[var(--success)]" />
-          <span className="text-[0.625rem] font-medium text-[var(--success)]">
+          <span className="text-[0.6875rem] font-medium text-[var(--success)]">
             {t("inbox.bookingCreated" as never)}
           </span>
         </div>
@@ -768,10 +770,10 @@ function AttachmentCard({
       className="flex w-[260px] items-center gap-2 rounded-xl bg-card px-3 py-2 ring-1 ring-foreground/[0.08]"
     >
       <BedDouble className="size-3.5 text-muted-foreground" />
-      <span className="nums text-[0.6875rem]">
+      <span className="nums text-[0.78125rem]">
         {num(Number(attachment.payload.options))} {t("common.rooms" as never)}
       </span>
-      <span className="nums ml-auto text-[0.6875rem] font-medium">
+      <span className="nums ml-auto text-[0.78125rem] font-medium">
         {money.format(Number(attachment.payload.from))}
       </span>
     </motion.div>
@@ -782,7 +784,7 @@ function Field({ label, value }: { label: string; value: string }) {
   return (
     <div>
       <div className="micro">{label}</div>
-      <div className="nums mt-0.5 text-[0.6875rem] font-medium">{value}</div>
+      <div className="nums mt-0.5 text-[0.78125rem] font-medium">{value}</div>
     </div>
   )
 }

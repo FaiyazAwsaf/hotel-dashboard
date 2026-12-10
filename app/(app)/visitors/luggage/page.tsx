@@ -90,7 +90,7 @@ export default function LuggagePage() {
               />
               <span className="min-w-0">
                 <span className="block truncate">{visitor.name[locale]}</span>
-                <span className="nums block truncate text-[0.625rem] text-muted-foreground">
+                <span className="nums block truncate text-[0.6875rem] text-muted-foreground">
                   {visitor.badge}
                 </span>
               </span>

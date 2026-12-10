@@ -78,7 +78,7 @@ export default function AppearancePage() {
                     </span>
                     <span className="flex items-center gap-1.5">
                       <option.icon className="size-3.5" />
-                      <span className="text-[0.6875rem] font-medium">
+                      <span className="text-[0.78125rem] font-medium">
                         {option.label}
                       </span>
                       {active ? (
@@ -92,7 +92,7 @@ export default function AppearancePage() {
           </Panel>
 
           <Panel title={t("shell.uiScale")} delay={0.04}>
-            <p className="text-[0.6875rem] text-muted-foreground">
+            <p className="text-[0.78125rem] text-muted-foreground">
               {t("shell.uiScaleHint")}
             </p>
             <div className="mt-3 flex flex-wrap items-center gap-1.5">
@@ -115,10 +115,10 @@ export default function AppearancePage() {
                     >
                       A
                     </span>
-                    <span className="text-[0.6875rem]">
+                    <span className="text-[0.78125rem]">
                       {t(preset.labelKey as TranslationKey)}
                     </span>
-                    <span className="nums text-[0.625rem] text-muted-foreground">
+                    <span className="nums text-[0.6875rem] text-muted-foreground">
                       {num(Math.round(preset.value * 100))}%
                     </span>
                   </button>
@@ -156,7 +156,7 @@ export default function AppearancePage() {
                 },
               ]}
             />
-            <p className="mt-3 text-[0.6875rem] text-muted-foreground">
+            <p className="mt-3 text-[0.78125rem] text-muted-foreground">
               {t("settings.compact")} · {t("settings.comfortable")}
             </p>
           </Panel>

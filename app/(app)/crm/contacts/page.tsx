@@ -36,7 +36,7 @@ export default function ContactsPage() {
               <span className="block truncate font-medium">
                 {row.original.name[locale]}
               </span>
-              <span className="block truncate text-[0.625rem] text-muted-foreground">
+              <span className="block truncate text-[0.6875rem] text-muted-foreground">
                 {row.original.title[locale]}
               </span>
             </span>

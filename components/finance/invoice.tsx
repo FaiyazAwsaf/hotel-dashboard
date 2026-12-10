@@ -112,7 +112,7 @@ export function InvoiceBody({ invoice }: { invoice: Invoice }) {
     : undefined
 
   return (
-    <div className="flex flex-col gap-5 text-xs">
+    <div className="flex flex-col gap-5 text-[0.8125rem]">
       <div className="grid grid-cols-2 gap-4">
         <div className="min-w-0">
           <div className="micro pb-1">{t("finance.invoice.billTo")}</div>
@@ -262,7 +262,7 @@ export function InvoiceBody({ invoice }: { invoice: Invoice }) {
         )}
       </div>
 
-      <p className="text-[0.625rem] text-muted-foreground">
+      <p className="text-[0.6875rem] text-muted-foreground">
         {tk(`finance.invoice.taxNote.${tenant.tax.name}`, {
           service: pct(ratePercent(tenant.tax.serviceCharge), 0),
           rate: pct(ratePercent(tenant.tax.rate), 0),
@@ -275,7 +275,7 @@ export function InvoiceBody({ invoice }: { invoice: Invoice }) {
 function Fact({ label, value }: { label: string; value: string }) {
   return (
     <div className="min-w-0">
-      <div className="text-[0.625rem] text-muted-foreground">{label}</div>
+      <div className="text-[0.6875rem] text-muted-foreground">{label}</div>
       <div className="nums truncate font-medium">{value}</div>
     </div>
   )

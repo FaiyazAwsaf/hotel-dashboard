@@ -81,7 +81,7 @@ export default function AuthLayout({
                   key={code}
                   onClick={() => setLocale(code)}
                   className={cn(
-                    "h-full rounded-md px-2 text-[0.6875rem] font-medium transition-colors",
+                    "h-full rounded-md px-2 text-[0.78125rem] font-medium transition-colors",
                     locale === code
                       ? "bg-muted text-foreground"
                       : "text-muted-foreground hover:text-foreground"
@@ -109,13 +109,13 @@ export default function AuthLayout({
 
         <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-4 overflow-y-auto px-6 py-8">
           {children}
-          <p className="flex w-full max-w-[340px] items-center gap-2 rounded-xl border border-dashed border-warning/60 bg-warning/10 px-3 py-2.5 text-[0.6875rem] text-foreground/80">
+          <p className="flex w-full max-w-[340px] items-center gap-2 rounded-xl border border-dashed border-warning/60 bg-warning/10 px-3 py-2.5 text-[0.78125rem] text-foreground/80">
             <Info className="size-3.5 shrink-0 text-warning" />
             {t("auth.hero.fictional")}
           </p>
         </div>
 
-        <footer className="flex h-12 shrink-0 items-center justify-between px-6 text-[0.6875rem] text-muted-foreground sm:px-10">
+        <footer className="flex h-12 shrink-0 items-center justify-between px-6 text-[0.78125rem] text-muted-foreground sm:px-10">
           <a
             href="https://uvtrinfotech.com/"
             target="_blank"
@@ -144,7 +144,7 @@ export default function AuthLayout({
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
           >
-            <div className="text-xs font-semibold text-white/85">
+            <div className="text-[0.8125rem] font-semibold text-white/85">
               {t("auth.hero.kicker", { property })}
             </div>
             <h2 className="mt-3 max-w-[30rem] text-[1.75rem] leading-tight font-semibold tracking-tight">
@@ -170,16 +170,19 @@ export default function AuthLayout({
           >
             <div className="rounded-2xl bg-card p-4 shadow-xl shadow-black/10">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold">
+                <span className="text-[0.8125rem] font-semibold">
                   {t("auth.hero.today")}
                 </span>
-                <span className="text-[0.6875rem] text-muted-foreground">
+                <span className="text-[0.78125rem] text-muted-foreground">
                   {tenant.city[locale]}
                 </span>
               </div>
               <ul className="mt-3 grid gap-2.5">
                 {today.map((item) => (
-                  <li key={item.id} className="flex items-center gap-2 text-xs">
+                  <li
+                    key={item.id}
+                    className="flex items-center gap-2 text-[0.8125rem]"
+                  >
                     <span
                       className="size-1.5 shrink-0 rounded-full"
                       style={{ background: `var(--hue-${item.hue})` }}
@@ -195,10 +198,10 @@ export default function AuthLayout({
 
             <div className="flex flex-col rounded-2xl bg-card p-4 shadow-xl shadow-black/10">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold">
+                <span className="text-[0.8125rem] font-semibold">
                   {t("auth.hero.occupancy")}
                 </span>
-                <span className="text-[0.6875rem] text-muted-foreground">
+                <span className="text-[0.78125rem] text-muted-foreground">
                   {t("auth.hero.thisWeek")}
                 </span>
               </div>

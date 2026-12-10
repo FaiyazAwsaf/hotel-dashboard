@@ -150,15 +150,15 @@ export default function ActivityPage() {
                   </span>
                   <Avatar name={entry.actor} size={22} />
                   <div className="min-w-0 flex-1">
-                    <div className="truncate text-[0.6875rem] font-medium">
+                    <div className="truncate text-[0.78125rem] font-medium">
                       {entry.actor}
                     </div>
-                    <div className="truncate text-[0.625rem] text-muted-foreground">
+                    <div className="truncate text-[0.6875rem] text-muted-foreground">
                       {entry.title}
                     </div>
                   </div>
                   <StatusTag hue={entry.hue}>{entry.detail}</StatusTag>
-                  <span className="shrink-0 text-[0.625rem] whitespace-nowrap text-muted-foreground">
+                  <span className="shrink-0 text-[0.6875rem] whitespace-nowrap text-muted-foreground">
                     {relative(entry.at)}
                   </span>
                 </motion.div>

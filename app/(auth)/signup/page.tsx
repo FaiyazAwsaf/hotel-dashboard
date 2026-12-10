@@ -40,7 +40,7 @@ export default function SignupPage() {
       <h1 className="text-xl font-medium tracking-tight">
         {t("auth.signUpTitle")}
       </h1>
-      <p className="mt-1 text-[0.6875rem] text-muted-foreground">
+      <p className="mt-1 text-[0.78125rem] text-muted-foreground">
         {t("auth.signUpSubtitle")}
       </p>
 
@@ -51,7 +51,7 @@ export default function SignupPage() {
             <input
               type={"type" in field ? field.type : "text"}
               defaultValue={field.value}
-              className="h-8 rounded-md border border-border bg-card px-2.5 text-xs outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
+              className="h-8 rounded-md border border-border bg-card px-2.5 text-[0.8125rem] outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
             />
           </label>
         ))}
@@ -68,7 +68,7 @@ export default function SignupPage() {
         {busy ? null : <ArrowRight />}
       </Button>
 
-      <p className="mt-4 text-center text-[0.6875rem] text-muted-foreground">
+      <p className="mt-4 text-center text-[0.78125rem] text-muted-foreground">
         {t("auth.haveAccount")}{" "}
         <Link href="/login" className="text-primary hover:underline">
           {t("auth.signIn")}

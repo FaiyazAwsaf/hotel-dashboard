@@ -90,7 +90,7 @@ export default function RosterPage() {
                   <span className="micro block">
                     {date(day, { weekday: "short" })}
                   </span>
-                  <span className="nums text-[0.625rem] text-muted-foreground">
+                  <span className="nums text-[0.6875rem] text-muted-foreground">
                     {num(day.getUTCDate(), { useGrouping: false })}
                   </span>
                 </span>
@@ -112,10 +112,10 @@ export default function RosterPage() {
                     size={22}
                   />
                   <span className="min-w-0">
-                    <span className="block truncate text-[0.6875rem]">
+                    <span className="block truncate text-[0.78125rem]">
                       {member.name[locale]}
                     </span>
-                    <span className="block truncate text-[0.5625rem] text-muted-foreground">
+                    <span className="block truncate text-[0.625rem] text-muted-foreground">
                       {member.role[locale]}
                     </span>
                   </span>
@@ -144,7 +144,7 @@ export default function RosterPage() {
                           </StatusTag>
                         </motion.span>
                       ) : (
-                        <span className="text-[0.625rem] text-muted-foreground/60">
+                        <span className="text-[0.6875rem] text-muted-foreground/60">
                           {t("staff.onLeave")}
                         </span>
                       )}
@@ -159,7 +159,7 @@ export default function RosterPage() {
               {(["morning", "evening", "night"] as const).map((shift) => (
                 <span key={shift} className="flex items-center gap-1.5">
                   <HueDot hue={SHIFT_HUE[shift]} />
-                  <span className="text-[0.625rem] text-muted-foreground">
+                  <span className="text-[0.6875rem] text-muted-foreground">
                     {t(`staff.shifts.${shift}` as never)}
                   </span>
                 </span>

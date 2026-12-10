@@ -136,7 +136,7 @@ export function CommandPalette() {
               value={`property ${tenant.name.en} ${tenant.name.bn} ${tenant.city.en}`}
             >
               <span
-                className="flex size-4 items-center justify-center rounded text-[0.5rem] font-semibold"
+                className="flex size-4 items-center justify-center rounded text-[0.5625rem] font-semibold"
                 style={{
                   background: `color-mix(in oklch, ${HUE_VAR[tenant.hue]} 18%, transparent)`,
                   color: HUE_VAR[tenant.hue],
@@ -145,7 +145,7 @@ export function CommandPalette() {
                 {tenant.initials}
               </span>
               {tenant.name[locale]}
-              <span className="ml-auto text-[0.625rem] text-muted-foreground">
+              <span className="ml-auto text-[0.6875rem] text-muted-foreground">
                 {tenant.city[locale]}
               </span>
               {tenant.id === tenantId ? (
@@ -167,7 +167,7 @@ export function CommandPalette() {
               >
                 <entry.icon />
                 {t(entry.labelKey)}
-                <span className="ml-auto font-mono text-[0.625rem] text-muted-foreground">
+                <span className="ml-auto font-mono text-[0.6875rem] text-muted-foreground">
                   {entry.href}
                 </span>
               </CommandItem>

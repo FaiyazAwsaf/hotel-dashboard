@@ -101,7 +101,7 @@ export function CalendarMonth({
           ) : (
             <span className="size-6" />
           )}
-          <div className="text-xs font-medium">
+          <div className="text-[0.8125rem] font-medium">
             {fmtDate(month, { month: "long" })}{" "}
             <span className="text-muted-foreground">
               {num(month.getUTCFullYear(), { useGrouping: false })}
@@ -124,7 +124,7 @@ export function CalendarMonth({
         {weekdays.map((day, i) => (
           <div
             key={i}
-            className="pb-1 text-center text-[0.625rem] text-muted-foreground"
+            className="pb-1 text-center text-[0.6875rem] text-muted-foreground"
           >
             {day}
           </div>
@@ -146,7 +146,7 @@ export function CalendarMonth({
               onMouseEnter={() => onHover?.(iso)}
               onMouseLeave={() => onHover?.(null)}
               className={cn(
-                "relative flex h-8 items-center justify-center text-xs transition-colors outline-none",
+                "relative flex h-8 items-center justify-center text-[0.8125rem] transition-colors outline-none",
                 disabled && "cursor-not-allowed text-muted-foreground/35",
                 !disabled && !edge && "hover:text-foreground",
                 !disabled && !edge && !inRange && "text-foreground/80"

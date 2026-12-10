@@ -61,13 +61,13 @@ export function ChannelMix() {
               className="size-1.5 shrink-0 rounded-full"
               style={{ background: segment.color }}
             />
-            <span className="truncate text-[0.6875rem] text-muted-foreground">
+            <span className="truncate text-[0.78125rem] text-muted-foreground">
               {SOURCE_LABEL[segment.source][locale]}
             </span>
-            <span className="nums ml-auto shrink-0 text-[0.6875rem] font-medium">
+            <span className="nums ml-auto shrink-0 text-[0.78125rem] font-medium">
               {pct(segment.share, 0)}
             </span>
-            <span className="nums w-16 shrink-0 text-right text-[0.625rem] text-muted-foreground">
+            <span className="nums w-16 shrink-0 text-right text-[0.6875rem] text-muted-foreground">
               {money.compact(segment.value)}
             </span>
           </div>

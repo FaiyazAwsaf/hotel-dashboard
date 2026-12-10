@@ -27,7 +27,7 @@ import { NAV, type NavItem } from "@/lib/nav"
 import type { TranslationKey } from "@/lib/i18n"
 import { useUi } from "@/lib/store"
 
-export const SIDEBAR_W = 224
+export const SIDEBAR_W = 248
 export const SIDEBAR_W_COLLAPSED = 52
 
 export function AppSidebar() {
@@ -89,7 +89,7 @@ export function AppSidebar() {
     >
       <div
         className={cn(
-          "flex h-11 shrink-0 items-center px-3",
+          "flex h-12 shrink-0 items-center px-3.5",
           collapsed && "justify-center px-0"
         )}
       >
@@ -115,7 +115,7 @@ export function AppSidebar() {
         <button
           onClick={() => setCommandOpen(true)}
           className={cn(
-            "flex h-7 w-full items-center gap-2 rounded-md border border-sidebar-border bg-card px-2 text-[0.6875rem] text-muted-foreground transition-colors hover:bg-sidebar-accent",
+            "flex h-[1.875rem] w-full items-center gap-2 rounded-lg border border-sidebar-border bg-card px-2.5 text-[0.78125rem] text-muted-foreground transition-colors hover:bg-sidebar-accent",
             collapsed && "justify-center px-0"
           )}
         >
@@ -125,7 +125,7 @@ export function AppSidebar() {
               <span className="flex-1 truncate text-left">
                 {t("shell.commandHint")}
               </span>
-              <kbd className="rounded border border-border bg-muted px-1 text-[0.5625rem]">
+              <kbd className="rounded border border-border bg-muted px-1 text-[0.625rem]">
                 ⌘K
               </kbd>
             </>
@@ -134,12 +134,19 @@ export function AppSidebar() {
       </div>
 
       <ScrollFade className="min-h-0 flex-1 px-2 pb-2" fade={24}>
-        {NAV.map((group) => (
-          <div key={group.id} className="mb-3">
+        {NAV.map((group, groupIndex) => (
+          <div key={group.id} className="mb-1">
             {collapsed ? (
-              <div className="mx-auto mb-1.5 h-px w-5 bg-sidebar-border" />
+              <div className="mx-auto my-2 h-px w-5 bg-sidebar-border" />
             ) : (
-              <div className="micro px-2 pb-1.5">{t(group.labelKey)}</div>
+              <div
+                className={cn(
+                  "nav-heading",
+                  groupIndex > 0 && "mt-2.5 border-t border-sidebar-border"
+                )}
+              >
+                {t(group.labelKey)}
+              </div>
             )}
             <ul className="space-y-px">
               {group.items.map((item) => (
@@ -176,7 +183,7 @@ export function AppSidebar() {
         <button
           onClick={() => setLocale(locale === "en" ? "bn" : "en")}
           title={t("shell.language")}
-          className="flex h-6 items-center gap-1 rounded-md px-1.5 text-[0.625rem] font-medium text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-foreground"
+          className="flex h-6 items-center gap-1 rounded-md px-1.5 text-[0.6875rem] font-medium text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-foreground"
         >
           <span className="tabular-nums">{LOCALE_META[locale].short}</span>
         </button>
@@ -205,7 +212,7 @@ export function AppSidebar() {
             target="_blank"
             rel="noreferrer"
             title={t("brand.ownedBy")}
-            className="ml-auto flex items-center gap-1 rounded-md px-1.5 py-1 text-[0.625rem] text-muted-foreground/70 transition-colors hover:bg-sidebar-accent hover:text-foreground"
+            className="ml-auto flex items-center gap-1 rounded-md px-1.5 py-1 text-[0.6875rem] text-muted-foreground/70 transition-colors hover:bg-sidebar-accent hover:text-foreground"
           >
             {t("brand.vendor")}
             <ExternalLink className="size-2.5" />
@@ -253,11 +260,15 @@ function NavRow({
   const row = (
     <span
       className={cn(
-        "relative flex h-7 w-full items-center gap-2 rounded-md px-2 text-[0.6875rem] transition-colors",
+        "relative flex h-7 w-full items-center gap-2 rounded-md px-2 text-[0.78125rem] transition-colors",
         collapsed && "justify-center px-0",
+        // As in the UVTR ERP demo: grey entries, the current place in dark
+        // ink on a grey pill, and an open section bold in dark ink.
         highlighted
-          ? "font-medium text-foreground"
-          : "text-muted-foreground hover:bg-sidebar-accent hover:text-foreground"
+          ? "font-semibold text-sidebar-accent-foreground"
+          : hasChildren && open && !collapsed
+            ? "font-bold text-sidebar-accent-foreground hover:bg-sidebar-accent"
+            : "font-medium text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
       )}
     >
       {highlighted ? (
@@ -267,7 +278,7 @@ function NavRow({
           className="absolute inset-0 rounded-md bg-sidebar-accent"
         />
       ) : null}
-      <Icon className="relative z-10 size-3.5 shrink-0" />
+      <Icon className="relative z-10 size-[0.9375rem] shrink-0" />
       {collapsed ? null : (
         <>
           <span className="relative z-10 flex-1 truncate text-left">
@@ -276,7 +287,7 @@ function NavRow({
           {item.badge ? (
             <span
               className={cn(
-                "relative z-10 rounded-full px-1 text-[0.5625rem] font-medium",
+                "relative z-10 rounded-full px-1 text-[0.625rem] font-medium",
                 item.badge === "ai" &&
                   "bg-[color-mix(in_oklch,var(--primary)_14%,transparent)] text-primary",
                 item.badge === "live" &&
@@ -288,7 +299,7 @@ function NavRow({
             </span>
           ) : null}
           {count !== undefined && count > 0 ? (
-            <span className="nums relative z-10 rounded-full bg-muted px-1 text-[0.5625rem] text-muted-foreground">
+            <span className="nums relative z-10 rounded-full bg-muted px-1 text-[0.625rem] text-muted-foreground">
               {num(count)}
             </span>
           ) : null}
@@ -296,9 +307,9 @@ function NavRow({
             <motion.span
               animate={{ rotate: open ? 90 : 0 }}
               transition={{ duration: 0.18 }}
-              className="relative z-10 text-muted-foreground"
+              className="relative z-10 text-sidebar-foreground/70"
             >
-              <ChevronRight className="size-3" />
+              <ChevronRight className="size-3.5" />
             </motion.span>
           ) : null}
         </>
@@ -318,7 +329,8 @@ function NavRow({
         </Link>
       )}
 
-      {/* sidebar-nav.mp4 — children hang off an animated rail with L-connectors */}
+      {/* As in the UVTR ERP demo: the pages of a section hang off a plain
+          rail, text only, the current page on a grey pill */}
       <AnimatePresence initial={false}>
         {hasChildren && open && !collapsed ? (
           <motion.ul
@@ -326,9 +338,8 @@ function NavRow({
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.22, ease: "easeInOut" }}
-            className="relative overflow-hidden pl-[15px]"
+            className="relative ml-[15px] overflow-hidden border-l border-sidebar-border py-0.5 pl-2"
           >
-            <span className="absolute top-0 bottom-3 left-[15px] w-px bg-sidebar-border" />
             {item.children!.map((child, index) => {
               const childActive = pathname === child.href
               return (
@@ -337,28 +348,16 @@ function NavRow({
                   initial={{ opacity: 0, x: -4 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: index * 0.03, duration: 0.18 }}
-                  className="relative"
                 >
-                  <span
-                    aria-hidden
-                    className={cn(
-                      "absolute top-1/2 left-0 h-px w-2.5 transition-colors",
-                      childActive ? "bg-primary" : "bg-sidebar-border"
-                    )}
-                  />
-                  {childActive ? (
-                    <span className="absolute top-1 bottom-1 left-0 w-px bg-primary" />
-                  ) : null}
                   <Link
                     href={child.href}
                     className={cn(
-                      "ml-3.5 flex h-7 items-center gap-2 rounded-md px-2 text-[0.6875rem] transition-colors",
+                      "flex h-7 items-center rounded-md px-2 text-[0.78125rem] font-medium transition-colors",
                       childActive
-                        ? "bg-sidebar-accent font-medium text-foreground"
-                        : "text-muted-foreground hover:bg-sidebar-accent hover:text-foreground"
+                        ? "bg-sidebar-accent text-sidebar-accent-foreground"
+                        : "text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
                     )}
                   >
-                    <child.icon className="size-3.5 shrink-0" />
                     <span className="truncate">{t(child.labelKey)}</span>
                   </Link>
                 </motion.li>

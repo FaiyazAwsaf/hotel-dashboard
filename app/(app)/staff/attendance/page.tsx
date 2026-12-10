@@ -101,7 +101,7 @@ export default function AttendancePage() {
               {days.map((day) => (
                 <span
                   key={day}
-                  className="nums w-7 shrink-0 text-center text-[0.5625rem] text-muted-foreground"
+                  className="nums w-7 shrink-0 text-center text-[0.625rem] text-muted-foreground"
                 >
                   {num(new Date(day).getUTCDate(), { useGrouping: false })}
                 </span>
@@ -118,7 +118,7 @@ export default function AttendancePage() {
                     seed={member.avatarSeed}
                     size={18}
                   />
-                  <span className="truncate text-[0.6875rem]">
+                  <span className="truncate text-[0.78125rem]">
                     {member.name[locale]}
                   </span>
                 </span>
@@ -153,13 +153,13 @@ export default function AttendancePage() {
                         background: `color-mix(in oklch, ${STATE_COLOR[state]} 70%, transparent)`,
                       }}
                     />
-                    <span className="text-[0.625rem] text-muted-foreground">
+                    <span className="text-[0.6875rem] text-muted-foreground">
                       {t(`staff.${state}` as never)}
                     </span>
                   </span>
                 )
               )}
-              <span className="ml-auto text-[0.625rem] text-muted-foreground">
+              <span className="ml-auto text-[0.6875rem] text-muted-foreground">
                 {pct(
                   (data.attendance.filter((r) => r.state === "present").length /
                     data.attendance.length) *

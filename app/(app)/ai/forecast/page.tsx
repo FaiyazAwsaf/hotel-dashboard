@@ -359,10 +359,10 @@ export default function ForecastPage() {
               {DRIVERS.map((driver) => (
                 <div key={driver.id}>
                   <div className="flex items-baseline justify-between pb-2">
-                    <span className="text-[0.6875rem] text-muted-foreground">
+                    <span className="text-[0.78125rem] text-muted-foreground">
                       {t(driver.labelKey)}
                     </span>
-                    <span className="nums text-[0.6875rem] font-medium">
+                    <span className="nums text-[0.78125rem] font-medium">
                       {drivers[driver.id] > 0 ? "+" : ""}
                       {num(drivers[driver.id])}
                       {driver.unit}
@@ -441,7 +441,7 @@ export default function ForecastPage() {
             }
             delay={0.15}
           >
-            <p className="pt-1 text-xs leading-relaxed">
+            <p className="pt-1 text-[0.8125rem] leading-relaxed">
               <StreamingText
                 key={narrativeKey}
                 text={narrative}
@@ -477,10 +477,10 @@ export default function ForecastPage() {
                     {anomaly.date}
                   </StatusTag>
                 </div>
-                <h4 className="mt-2 text-[0.6875rem] font-medium">
+                <h4 className="mt-2 text-[0.78125rem] font-medium">
                   {anomaly.title[locale]}
                 </h4>
-                <p className="mt-1 text-[0.6875rem] leading-relaxed text-muted-foreground">
+                <p className="mt-1 text-[0.78125rem] leading-relaxed text-muted-foreground">
                   {anomaly.body[locale]}
                 </p>
               </motion.div>

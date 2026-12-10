@@ -187,7 +187,7 @@ export function GanttRack({
                     key={i}
                     onClick={() => setScrubDay(i)}
                     className={cn(
-                      "nums flex shrink-0 items-center justify-center text-[0.625rem] transition-colors",
+                      "nums flex shrink-0 items-center justify-center text-[0.6875rem] transition-colors",
                       weekend
                         ? "bg-muted/45 text-muted-foreground"
                         : "text-muted-foreground",
@@ -223,7 +223,7 @@ export function GanttRack({
                         [type.id]: !state[type.id],
                       }))
                     }
-                    className="flex items-center gap-2 text-[0.6875rem] font-medium tracking-wide uppercase outline-none"
+                    className="flex items-center gap-2 text-[0.78125rem] font-medium tracking-wide uppercase outline-none"
                   >
                     <span
                       className="size-2 rounded-[3px]"
@@ -237,10 +237,10 @@ export function GanttRack({
                       <ChevronDown className="size-3 text-muted-foreground" />
                     </motion.span>
                   </button>
-                  <span className="nums rounded-full bg-muted px-1.5 text-[0.625rem] text-muted-foreground">
+                  <span className="nums rounded-full bg-muted px-1.5 text-[0.6875rem] text-muted-foreground">
                     {num(typeRooms.length)}
                   </span>
-                  <span className="text-[0.625rem] text-muted-foreground">
+                  <span className="text-[0.6875rem] text-muted-foreground">
                     {t("rooms.booked", { count: num(groupBookings) })}
                   </span>
                 </div>
@@ -264,7 +264,7 @@ export function GanttRack({
                             className="sticky left-0 z-10 flex shrink-0 items-center justify-between gap-2 border-r border-b border-[var(--hairline)] bg-card px-3"
                             style={{ width: LABEL_W }}
                           >
-                            <span className="truncate text-[0.6875rem]">
+                            <span className="truncate text-[0.78125rem]">
                               {tk(`rooms.types.${type.id}`)}{" "}
                               <span className="nums text-muted-foreground">
                                 {num(Number(room.number), {
@@ -355,7 +355,7 @@ export function GanttRack({
                 style={{ top: ROW_H + 5 }}
               />
               <div className="absolute bottom-0 left-1/2 size-1.5 -translate-x-1/2 rounded-full bg-[var(--scrubber)]" />
-              <div className="absolute top-1 left-1/2 -translate-x-1/2 rounded-md bg-foreground px-1.5 py-0.5 text-[0.625rem] whitespace-nowrap text-background shadow-sm">
+              <div className="absolute top-1 left-1/2 -translate-x-1/2 rounded-md bg-foreground px-1.5 py-0.5 text-[0.6875rem] whitespace-nowrap text-background shadow-sm">
                 {t("rooms.booked", { count: num(bookedOnScrubDay) })}
               </div>
             </motion.div>
@@ -414,7 +414,7 @@ function BookingBar({
         ["--tag" as string]: HUE_VAR[booking.hue],
       }}
       className={cn(
-        "bar-tint absolute top-1/2 flex h-[19px] -translate-y-1/2 cursor-grab items-center rounded-full px-2 text-[0.625rem] font-medium transition-shadow select-none",
+        "bar-tint absolute top-1/2 flex h-[19px] -translate-y-1/2 cursor-grab items-center rounded-full px-2 text-[0.6875rem] font-medium transition-shadow select-none",
         (isDragging || dragging) &&
           "z-50 cursor-grabbing shadow-lg ring-1 ring-primary/40",
         booking.reservation.status === "pending" && "border-dashed"
@@ -423,7 +423,7 @@ function BookingBar({
     >
       {wide ? <span className="truncate">{booking.guestName}</span> : null}
       {showOutside ? (
-        <span className="pointer-events-none absolute left-[calc(100%+6px)] max-w-[110px] truncate text-[0.625rem] whitespace-nowrap text-muted-foreground">
+        <span className="pointer-events-none absolute left-[calc(100%+6px)] max-w-[110px] truncate text-[0.6875rem] whitespace-nowrap text-muted-foreground">
           {booking.guestName}
         </span>
       ) : null}

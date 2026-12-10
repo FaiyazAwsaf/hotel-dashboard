@@ -121,7 +121,7 @@ export default function MovementsPage() {
         <select
           value={gate}
           onChange={(event) => setGate(event.target.value as GateId | "all")}
-          className="h-7 rounded-full border border-border bg-card px-2.5 text-[0.6875rem] outline-none focus-visible:border-ring"
+          className="h-7 rounded-full border border-border bg-card px-2.5 text-[0.78125rem] outline-none focus-visible:border-ring"
         >
           {GATES.map((id) => (
             <option key={id} value={id}>
@@ -198,7 +198,7 @@ export default function MovementsPage() {
 
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5">
-                        <span className="truncate text-[0.6875rem] font-medium">
+                        <span className="truncate text-[0.78125rem] font-medium">
                           {visitor?.name[locale]}
                         </span>
                         <StatusTag
@@ -208,7 +208,7 @@ export default function MovementsPage() {
                           {t(CLEARANCE_LABEL[movement.clearance])}
                         </StatusTag>
                       </div>
-                      <div className="nums flex items-center gap-2 text-[0.625rem] text-muted-foreground">
+                      <div className="nums flex items-center gap-2 text-[0.6875rem] text-muted-foreground">
                         <span className="truncate">{visitor?.badge}</span>
                         <span className="truncate">
                           {t(`vms.gates.${movement.gate}` as never)}
@@ -240,12 +240,12 @@ export default function MovementsPage() {
 
                     <div className="w-24 shrink-0 text-right">
                       <div
-                        className="nums truncate text-[0.6875rem]"
+                        className="nums truncate text-[0.78125rem]"
                         title={dateTime(movement.at)}
                       >
                         {time(movement.at)}
                       </div>
-                      <div className="truncate text-[0.5625rem] text-muted-foreground">
+                      <div className="truncate text-[0.625rem] text-muted-foreground">
                         {operator?.name[locale]}
                       </div>
                     </div>
@@ -264,10 +264,17 @@ export default function MovementsPage() {
           </Panel>
 
           <div className="flex min-h-0 flex-col gap-3">
-            <Panel title={t("vms.movements")} subtitle={t("common.today")} delay={0.05}>
+            <Panel
+              title={t("vms.movements")}
+              subtitle={t("common.today")}
+              delay={0.05}
+            >
               <div className="flex h-24 items-end gap-[2px] pt-1">
                 {hourly.buckets.map((bucket, hour) => (
-                  <span key={hour} className="flex flex-1 flex-col justify-end gap-px">
+                  <span
+                    key={hour}
+                    className="flex flex-1 flex-col justify-end gap-px"
+                  >
                     <motion.span
                       initial={{ height: 0 }}
                       animate={{
@@ -287,7 +294,7 @@ export default function MovementsPage() {
                   </span>
                 ))}
               </div>
-              <div className="nums flex justify-between pt-1.5 text-[0.5625rem] text-muted-foreground">
+              <div className="nums flex justify-between pt-1.5 text-[0.625rem] text-muted-foreground">
                 <span>{num(0)}</span>
                 <span>{num(12)}</span>
                 <span>{num(23)}</span>
@@ -322,21 +329,21 @@ export default function MovementsPage() {
                           className="rounded-lg bg-surface p-2.5"
                         >
                           <div className="flex items-center gap-1.5">
-                            <span className="truncate text-[0.6875rem] font-medium">
+                            <span className="truncate text-[0.78125rem] font-medium">
                               {visitor?.name[locale]}
                             </span>
-                            <span className="nums ml-auto shrink-0 text-[0.5625rem] text-muted-foreground">
+                            <span className="nums ml-auto shrink-0 text-[0.625rem] text-muted-foreground">
                               {mounted ? time(movement.at) : null}
                             </span>
                           </div>
-                          <p className="mt-1 text-[0.625rem] leading-relaxed text-muted-foreground">
+                          <p className="mt-1 text-[0.6875rem] leading-relaxed text-muted-foreground">
                             {movement.flag?.[locale]}
                           </p>
                         </div>
                       )
                     })}
                   {data.movements.every((movement) => !movement.flag) ? (
-                    <p className="py-6 text-center text-[0.625rem] text-muted-foreground">
+                    <p className="py-6 text-center text-[0.6875rem] text-muted-foreground">
                       {t("vms.noFlags")}
                     </p>
                   ) : null}
@@ -354,7 +361,7 @@ function Legend({ tone, label }: { tone: string; label: string }) {
   return (
     <span className="flex items-center gap-1.5">
       <span className="size-2 rounded-[3px]" style={{ background: tone }} />
-      <span className="text-[0.625rem] text-muted-foreground">{label}</span>
+      <span className="text-[0.6875rem] text-muted-foreground">{label}</span>
     </span>
   )
 }

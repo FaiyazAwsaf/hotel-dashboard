@@ -129,7 +129,7 @@ export function DateRangePicker() {
             data-slot="date-range-trigger"
             title={t("range.label")}
             className={cn(
-              "nums hidden items-center gap-1.5 rounded-full border border-border px-2.5 py-1 text-[0.625rem] whitespace-nowrap text-muted-foreground transition-colors sm:inline-flex",
+              "nums hidden items-center gap-1.5 rounded-full border border-border px-2.5 py-1 text-[0.6875rem] whitespace-nowrap text-muted-foreground transition-colors sm:inline-flex",
               "hover:bg-muted hover:text-foreground",
               open && "bg-muted text-foreground"
             )}
@@ -157,7 +157,7 @@ export function DateRangePicker() {
                   key={preset.id}
                   onClick={() => applyPreset(preset.id)}
                   className={cn(
-                    "flex h-7 items-center gap-1.5 rounded-md px-2 text-left text-[0.6875rem] transition-colors",
+                    "flex h-7 items-center gap-1.5 rounded-md px-2 text-left text-[0.78125rem] transition-colors",
                     active
                       ? "bg-accent font-medium text-accent-foreground"
                       : "text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -171,7 +171,7 @@ export function DateRangePicker() {
               )
             })}
             {committed.preset === "custom" ? (
-              <div className="mt-0.5 flex h-7 items-center rounded-md bg-accent px-2 text-[0.6875rem] font-medium text-accent-foreground">
+              <div className="mt-0.5 flex h-7 items-center rounded-md bg-accent px-2 text-[0.78125rem] font-medium text-accent-foreground">
                 {t("range.custom")}
               </div>
             ) : null}
@@ -193,7 +193,7 @@ export function DateRangePicker() {
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.9 }}
                     transition={{ duration: 0.16 }}
-                    className="nums rounded-full bg-[color-mix(in_oklch,var(--primary)_13%,transparent)] px-2 py-0.5 text-[0.625rem] font-medium text-primary"
+                    className="nums rounded-full bg-[color-mix(in_oklch,var(--primary)_13%,transparent)] px-2 py-0.5 text-[0.6875rem] font-medium text-primary"
                   >
                     {t(draftDays === 1 ? "range.day" : "range.days", {
                       count: num(draftDays),
@@ -215,7 +215,7 @@ export function DateRangePicker() {
                 const month = addMonths(cursor, offset)
                 return (
                   <div key={offset} className="w-[224px]">
-                    <div className="pb-1.5 text-center text-xs font-medium">
+                    <div className="pb-1.5 text-center text-[0.8125rem] font-medium">
                       {fmtDate(month, { month: "long" })}{" "}
                       <span className="text-muted-foreground">
                         {num(month.getUTCFullYear(), { useGrouping: false })}
@@ -237,7 +237,7 @@ export function DateRangePicker() {
             </div>
 
             <div className="flex items-center gap-2 border-t border-[var(--hairline)] px-3 py-2">
-              <span className="nums flex-1 truncate text-[0.625rem] text-muted-foreground">
+              <span className="nums flex-1 truncate text-[0.6875rem] text-muted-foreground">
                 {draft.from
                   ? `${fmtDate(draft.from, { day: "numeric", month: "short" })} — ${
                       draft.to

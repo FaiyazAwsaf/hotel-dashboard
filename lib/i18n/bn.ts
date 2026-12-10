@@ -2,13 +2,14 @@ import type { Dictionary } from "./en"
 
 export const bn: Dictionary = {
   brand: {
-    name: "ইউভিটিআর হোটেল ইআরপি ডেমো",
-    mark: "ইউভিটিআর",
-    product: "হোটেল ইআরপি ডেমো",
+    // Brand names stay in Latin letters in Bangla too, as in the UVTR ERP demo
+    name: "UVTR Hotel ERP Demo",
+    mark: "UVTR",
+    product: "Hotel ERP Demo",
     tagline: "হোটেল পরিচালন ব্যবস্থা",
-    vendor: "ইউভিটিআর ইনফোটেক লিমিটেড",
-    ownedBy: "ইউভিটিআর ইনফোটেক লিমিটেড-এর একটি পণ্য",
-    copyright: "© {year} ইউভিটিআর ইনফোটেক লিমিটেড। সর্বস্বত্ব সংরক্ষিত।",
+    vendor: "UVTR InfoTech Ltd.",
+    ownedBy: "UVTR InfoTech Ltd.-এর একটি পণ্য",
+    copyright: "© {year} UVTR InfoTech Ltd.। সর্বস্বত্ব সংরক্ষিত।",
     demoEnvironment: "ডেমো পরিবেশ",
   },
   common: {

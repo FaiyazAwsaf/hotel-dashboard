@@ -29,15 +29,13 @@ export function BrandLockup({
         width={192}
         height={192}
         loading="eager"
-        className="size-[1.375rem] shrink-0"
+        className="size-[1.625rem] shrink-0"
       />
       {compact ? null : (
         <span
           className={cn(
-            "font-bold tracking-tight text-foreground",
-            small
-              ? "line-clamp-2 text-[0.75rem] leading-tight"
-              : "truncate text-[0.8125rem]"
+            "text-[0.9375rem] font-bold tracking-[-0.013em] text-foreground",
+            small ? "line-clamp-2 leading-tight" : "truncate"
           )}
         >
           {t("brand.mark")}{" "}

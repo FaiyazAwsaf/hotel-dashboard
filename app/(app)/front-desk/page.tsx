@@ -80,7 +80,7 @@ export default function FrontDeskPage() {
                 <span className="block truncate font-medium">
                   {guest?.name[locale]}
                 </span>
-                <span className="nums block truncate text-[0.625rem] text-muted-foreground">
+                <span className="nums block truncate text-[0.6875rem] text-muted-foreground">
                   {row.original.code}
                 </span>
               </span>

@@ -254,14 +254,14 @@ export function DataTable<T>({
           animate={{ opacity: 1, y: 0 }}
           className="flex h-10 shrink-0 items-center gap-2 border-b border-[var(--hairline)] bg-primary/[0.04] px-3"
         >
-          <span className="nums rounded-full bg-primary/12 px-2 py-0.5 text-[0.625rem] font-medium text-primary">
+          <span className="nums rounded-full bg-primary/12 px-2 py-0.5 text-[0.6875rem] font-medium text-primary">
             {t("common.selected", { count: num(selectedCount) })}
           </span>
           {table.getIsAllPageRowsSelected() && selectedCount < filteredCount ? (
             <button
               type="button"
               onClick={() => table.toggleAllRowsSelected(true)}
-              className="nums text-[0.625rem] font-medium text-primary hover:underline"
+              className="nums text-[0.6875rem] font-medium text-primary hover:underline"
             >
               {t("common.selectAll", { count: num(filteredCount) })}
             </button>
@@ -293,7 +293,7 @@ export function DataTable<T>({
       ) : null}
 
       <ScrollFade className="min-h-0 flex-1">
-        <table className="w-full border-separate border-spacing-0 text-xs">
+        <table className="w-full border-separate border-spacing-0 text-[0.8125rem]">
           <thead className="sticky top-0 z-10">
             {table.getHeaderGroups().map((headerGroup) => (
               <tr key={headerGroup.id}>
@@ -322,7 +322,7 @@ export function DataTable<T>({
                           : undefined
                       }
                       className={cn(
-                        "border-b border-[var(--hairline)] bg-surface-raised px-3 py-2 text-[0.625rem] font-semibold tracking-wide whitespace-nowrap text-secondary-foreground uppercase",
+                        "border-b border-[var(--hairline)] bg-surface-raised px-3 py-2 text-[0.6875rem] font-bold tracking-wide whitespace-nowrap text-secondary-foreground uppercase",
                         align === "right" ? "text-right" : "text-left",
                         sortable &&
                           "cursor-pointer select-none hover:text-foreground"
@@ -412,7 +412,7 @@ export function DataTable<T>({
 
       {table.getPageCount() > 1 ? (
         <div className="flex h-9 shrink-0 items-center gap-2 border-t border-[var(--hairline)] px-3">
-          <span className="nums text-[0.625rem] text-muted-foreground">
+          <span className="nums text-[0.6875rem] text-muted-foreground">
             {num(table.getState().pagination.pageIndex * pageSize + 1)}–
             {num(
               Math.min(
@@ -430,7 +430,7 @@ export function DataTable<T>({
             >
               <ChevronLeft className="size-3.5" />
             </button>
-            <span className="nums px-1.5 text-[0.625rem] text-muted-foreground">
+            <span className="nums px-1.5 text-[0.6875rem] text-muted-foreground">
               {num(table.getState().pagination.pageIndex + 1)} /{" "}
               {num(table.getPageCount())}
             </span>
@@ -506,7 +506,7 @@ export function TableSearch({
         value={value}
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder ?? t("common.search")}
-        className="h-7 w-[180px] rounded-full border border-border bg-card pr-2.5 pl-7 text-[0.6875rem] outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
+        className="h-7 w-[180px] rounded-full border border-border bg-card pr-2.5 pl-7 text-[0.78125rem] outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
       />
     </div>
   )

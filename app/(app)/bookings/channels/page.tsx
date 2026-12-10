@@ -166,11 +166,11 @@ export default function ChannelsPage() {
                     label={t("bookings.rateParity")}
                     tone={stat.parity > 0.9 ? "success" : "warning"}
                   />
-                  <div className="flex items-center justify-between text-[0.625rem] text-muted-foreground">
+                  <div className="flex items-center justify-between text-[0.6875rem] text-muted-foreground">
                     <span>{t("crm.roomNights")}</span>
                     <span className="nums">{num(stat.count)}</span>
                   </div>
-                  <div className="flex items-center justify-between text-[0.625rem]">
+                  <div className="flex items-center justify-between text-[0.6875rem]">
                     <span className="text-muted-foreground">
                       {t("finance.methods.ota")}
                     </span>

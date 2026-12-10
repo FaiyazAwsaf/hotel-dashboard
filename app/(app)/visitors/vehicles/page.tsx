@@ -96,7 +96,7 @@ export default function VehiclesPage() {
           row.original.make ? (
             <span className="flex items-center gap-1.5">
               <span className="truncate">{row.original.make}</span>
-              <span className="truncate text-[0.625rem] text-muted-foreground">
+              <span className="truncate text-[0.6875rem] text-muted-foreground">
                 {row.original.colour[locale]}
               </span>
             </span>
@@ -124,7 +124,7 @@ export default function VehiclesPage() {
                   {row.original.driver[locale]}
                 </span>
                 {visitor ? (
-                  <span className="nums block truncate text-[0.625rem] text-muted-foreground">
+                  <span className="nums block truncate text-[0.6875rem] text-muted-foreground">
                     {visitor.badge}
                   </span>
                 ) : null}
@@ -374,7 +374,7 @@ function Legend({ tone, label }: { tone: string; label: string }) {
   return (
     <span className="flex items-center gap-1.5">
       <span className="size-2.5 rounded-[3px]" style={{ background: tone }} />
-      <span className="text-[0.625rem] text-muted-foreground">{label}</span>
+      <span className="text-[0.6875rem] text-muted-foreground">{label}</span>
     </span>
   )
 }

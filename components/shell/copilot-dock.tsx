@@ -38,7 +38,9 @@ export function CopilotDock() {
           <div className="flex w-[380px] min-w-[380px] flex-1 flex-col">
             <header className="flex h-11 shrink-0 items-center gap-2 border-b border-[var(--hairline)] px-3">
               <Sparkles className="size-3.5 text-primary" />
-              <span className="text-xs font-medium">{t("ai.copilot")}</span>
+              <span className="text-[0.8125rem] font-medium">
+                {t("ai.copilot")}
+              </span>
               <div className="ml-auto flex items-center gap-1">
                 <Button
                   variant="ghost"

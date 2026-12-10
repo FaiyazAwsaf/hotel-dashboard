@@ -158,18 +158,18 @@ export default function CallsPage() {
                     <PhoneIncoming className="size-3" />
                   </span>
                   <div className="min-w-0 flex-1">
-                    <div className="truncate text-[0.6875rem] font-medium">
+                    <div className="truncate text-[0.78125rem] font-medium">
                       {guest?.name[locale] ?? "—"}
                     </div>
-                    <div className="truncate text-[0.625rem] text-muted-foreground">
+                    <div className="truncate text-[0.6875rem] text-muted-foreground">
                       {record.intent[locale]}
                     </div>
                   </div>
                   <div className="flex shrink-0 flex-col items-end gap-0.5">
-                    <span className="nums text-[0.625rem] text-muted-foreground">
+                    <span className="nums text-[0.6875rem] text-muted-foreground">
                       {duration(record.durationSeconds)}
                     </span>
-                    <span className="text-[0.5625rem] text-muted-foreground">
+                    <span className="text-[0.625rem] text-muted-foreground">
                       {record.language === "bn" ? "বাং" : "EN"}
                     </span>
                   </div>
@@ -196,14 +196,14 @@ export default function CallsPage() {
           bodyClassName="flex flex-col min-h-0"
           delay={0.05}
           actions={
-            <span className="nums rounded-full bg-muted px-2 py-0.5 text-[0.625rem] text-muted-foreground">
+            <span className="nums rounded-full bg-muted px-2 py-0.5 text-[0.6875rem] text-muted-foreground">
               {duration(elapsed)}
             </span>
           }
         >
           <div className="rounded-lg bg-surface px-3 py-3">
             <Waveform active={playing} bars={56} height={36} />
-            <div className="mt-2 flex items-center justify-center gap-2 text-[0.625rem] text-muted-foreground">
+            <div className="mt-2 flex items-center justify-center gap-2 text-[0.6875rem] text-muted-foreground">
               <span
                 className={cn(
                   "flex items-center gap-1.5 rounded-full px-2 py-0.5 transition-colors",
@@ -255,7 +255,7 @@ export default function CallsPage() {
                     </span>
                     <div
                       className={cn(
-                        "rounded-xl px-3 py-2 text-xs leading-relaxed",
+                        "rounded-xl px-3 py-2 text-[0.8125rem] leading-relaxed",
                         turn.speaker === "ai"
                           ? "rounded-tl-sm bg-primary/10 ring-1 ring-primary/25"
                           : "rounded-tr-sm bg-card ring-1 ring-foreground/[0.08]"
@@ -278,7 +278,7 @@ export default function CallsPage() {
               {turnIndex < 0 ? (
                 <div className="flex flex-col items-center gap-2 py-10 text-center">
                   <PhoneCall className="size-5 text-muted-foreground" />
-                  <p className="text-[0.6875rem] text-muted-foreground">
+                  <p className="text-[0.78125rem] text-muted-foreground">
                     {t("calls.playScriptedCall")}
                   </p>
                 </div>
@@ -362,7 +362,7 @@ export default function CallsPage() {
                         key="value"
                         initial={{ opacity: 0, y: -4 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="nums text-[0.6875rem] font-medium"
+                        className="nums text-[0.78125rem] font-medium"
                       >
                         {display}
                       </motion.span>
@@ -388,12 +388,12 @@ export default function CallsPage() {
               >
                 <div className="flex items-center gap-1.5 bg-[color-mix(in_oklch,var(--success)_12%,transparent)] px-3 py-1.5">
                   <BedDouble className="size-3 text-[var(--success)]" />
-                  <span className="text-[0.625rem] font-medium text-[var(--success)]">
+                  <span className="text-[0.6875rem] font-medium text-[var(--success)]">
                     {t("bookings.bookingConfirmed")}
                   </span>
                 </div>
                 <div className="flex items-center justify-between px-3 py-2">
-                  <span className="flex items-center gap-1.5 text-[0.625rem] text-muted-foreground">
+                  <span className="flex items-center gap-1.5 text-[0.6875rem] text-muted-foreground">
                     <CalendarRange className="size-3" />
                     {date(demoToday(), { day: "numeric", month: "short" })}
                   </span>
@@ -413,15 +413,15 @@ export default function CallsPage() {
                 size={28}
               />
               <div className="min-w-0">
-                <div className="truncate text-[0.6875rem] font-medium">
+                <div className="truncate text-[0.78125rem] font-medium">
                   {caller.name[locale]}
                 </div>
-                <div className="nums truncate text-[0.625rem] text-muted-foreground">
+                <div className="nums truncate text-[0.6875rem] text-muted-foreground">
                   {num(caller.stays)} {t("frontDesk.totalStays").toLowerCase()}{" "}
                   · {money.compact(caller.lifetimeValue)}
                 </div>
               </div>
-              <span className="ml-auto shrink-0 text-[0.625rem] text-muted-foreground">
+              <span className="ml-auto shrink-0 text-[0.6875rem] text-muted-foreground">
                 {call ? relative(call.startedAt) : null}
               </span>
             </div>

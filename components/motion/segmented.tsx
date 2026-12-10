@@ -50,7 +50,9 @@ export function SegmentedPills<T extends string>({
             className={cn(
               "relative shrink-0 rounded-full font-medium whitespace-nowrap transition-colors outline-none",
               "focus-visible:ring-2 focus-visible:ring-ring/40",
-              size === "sm" ? "h-6 px-2.5 text-[0.6875rem]" : "h-7 px-3 text-xs",
+              size === "sm"
+                ? "h-6 px-2.5 text-[0.78125rem]"
+                : "h-7 px-3 text-[0.8125rem]",
               active
                 ? "text-primary-foreground"
                 : "text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -69,7 +71,7 @@ export function SegmentedPills<T extends string>({
               {option.count !== undefined ? (
                 <span
                   className={cn(
-                    "nums rounded-full px-1 text-[0.625rem] tabular-nums",
+                    "nums rounded-full px-1 text-[0.6875rem] tabular-nums",
                     active
                       ? "bg-primary-foreground/20"
                       : "bg-muted-foreground/12 text-muted-foreground"
@@ -114,7 +116,7 @@ export function UnderlineTabs<T extends string>({
             aria-selected={active}
             onClick={() => onChange(option.value)}
             className={cn(
-              "relative flex items-center gap-1.5 pb-2 text-xs font-medium transition-colors outline-none",
+              "relative flex items-center gap-1.5 pb-2 text-[0.8125rem] font-medium transition-colors outline-none",
               "focus-visible:text-foreground",
               active
                 ? "text-foreground"
@@ -124,7 +126,7 @@ export function UnderlineTabs<T extends string>({
             {option.icon}
             {option.label}
             {option.count !== undefined ? (
-              <span className="nums rounded-full bg-muted px-1.5 text-[0.625rem] text-muted-foreground">
+              <span className="nums rounded-full bg-muted px-1.5 text-[0.6875rem] text-muted-foreground">
                 {option.count}
               </span>
             ) : null}
@@ -159,7 +161,7 @@ export function CompoundFilter({
       data-slot="compound-filter"
       onClick={onClick}
       className={cn(
-        "group inline-flex h-7 shrink-0 items-center overflow-hidden rounded-full border border-border bg-card text-xs transition-colors hover:bg-muted",
+        "group inline-flex h-7 shrink-0 items-center overflow-hidden rounded-full border border-border bg-card text-[0.8125rem] transition-colors hover:bg-muted",
         "focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:outline-none",
         className
       )}

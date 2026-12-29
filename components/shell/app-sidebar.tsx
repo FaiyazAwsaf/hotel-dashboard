@@ -87,28 +87,26 @@ export function AppSidebar() {
       transition={{ type: "spring", stiffness: 420, damping: 40 }}
       className="relative z-30 flex h-svh shrink-0 flex-col border-r border-sidebar-border bg-sidebar"
     >
+      {/* The toggle lives in this row in both states, so it never moves. The
+          collapsed rail has no room for the brand mark beside it. */}
       <div
         className={cn(
-          "flex h-12 shrink-0 items-center px-3.5",
+          "flex h-12 shrink-0 items-center justify-between gap-2 px-3.5",
           collapsed && "justify-center px-0"
         )}
       >
-        <BrandLockup compact={collapsed} small />
+        {collapsed ? null : <BrandLockup small />}
+        <button
+          onClick={toggleSidebar}
+          title={t("shell.toggleSidebar")}
+          className="flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-foreground"
+        >
+          <PanelLeft className="size-3.5" />
+        </button>
       </div>
 
-      <div className="flex items-center gap-1 p-2 pt-0">
-        <div className="min-w-0 flex-1">
-          <TenantSwitcher collapsed={collapsed} />
-        </div>
-        {collapsed ? null : (
-          <button
-            onClick={toggleSidebar}
-            title={t("shell.toggleSidebar")}
-            className="flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-foreground"
-          >
-            <PanelLeft className="size-3.5" />
-          </button>
-        )}
+      <div className="p-2 pt-0">
+        <TenantSwitcher collapsed={collapsed} />
       </div>
 
       <div className="px-2 pb-2">
@@ -198,15 +196,7 @@ export function AppSidebar() {
             <Moon className="size-3.5" />
           )}
         </button>
-        {collapsed ? (
-          <button
-            onClick={toggleSidebar}
-            title={t("shell.toggleSidebar")}
-            className="flex size-6 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-foreground"
-          >
-            <PanelLeft className="size-3.5" />
-          </button>
-        ) : (
+        {collapsed ? null : (
           <a
             href="https://uvtrinfotech.com/"
             target="_blank"

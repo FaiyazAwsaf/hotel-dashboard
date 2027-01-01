@@ -1,6 +1,6 @@
 # hotel-dashboard
 
-**Auberge** — a hotel ERP, CRM and omnichannel-AI dashboard.
+**Signus Hotel OS** — a hotel ERP, CRM and omnichannel-AI dashboard.
 A product of **[UVTR Infotech](https://uvtrinfotech.com/)**.
 
 An interactive, forward-looking prototype of a hotel operating system: a full

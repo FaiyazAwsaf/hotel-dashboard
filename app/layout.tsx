@@ -24,10 +24,10 @@ const fontBangla = Noto_Sans_Bengali({
 })
 
 export const metadata: Metadata = {
-  title: "UVTR Hotel ERP Demo — Hotel ERP, CRM & Omnichannel AI",
+  title: "Signus Hotel OS — Hotel ERP, CRM & Omnichannel AI",
   description:
     "Interactive demo of a multi-property hotel operating system: front desk, revenue, CRM, omnichannel inbox and an AI that answers the phone, with made-up data. A product of UVTR InfoTech Ltd.",
-  applicationName: "UVTR Hotel ERP Demo",
+  applicationName: "Signus Hotel OS",
   authors: [{ name: "UVTR InfoTech Ltd.", url: "https://uvtrinfotech.com/" }],
   creator: "UVTR InfoTech Ltd.",
   publisher: "UVTR InfoTech Ltd.",

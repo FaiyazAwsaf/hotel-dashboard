@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Auberge is a demo prototype of a hotel ERP/CRM/VMS with an omnichannel AI dashboard. It is built for live demos, not deployment. **There is no backend, database, API or model call.** All data is generated on the client, deterministically, and every AI feature is scripted.
+Signus Hotel OS is a demo prototype of a hotel ERP/CRM/VMS with an omnichannel AI dashboard. It is built for live demos, not deployment. **There is no backend, database, API or model call.** All data is generated on the client, deterministically, and every AI feature is scripted.
 
 Next.js here is 16.x with breaking changes from older versions (see `AGENTS.md`). Read `node_modules/next/dist/docs/` before using Next APIs you are unsure of.
 

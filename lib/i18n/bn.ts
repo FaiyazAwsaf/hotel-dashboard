@@ -3,9 +3,9 @@ import type { Dictionary } from "./en"
 export const bn: Dictionary = {
   brand: {
     // Brand names stay in Latin letters in Bangla too, as in the UVTR ERP demo
-    name: "UVTR Hotel ERP Demo",
-    mark: "UVTR",
-    product: "Hotel ERP Demo",
+    name: "সিগনাস Hotel OS",
+    mark: "সিগনাস",
+    product: "Hotel OS",
     tagline: "হোটেল পরিচালন ব্যবস্থা",
     vendor: "UVTR InfoTech Ltd.",
     ownedBy: "UVTR InfoTech Ltd.-এর একটি পণ্য",

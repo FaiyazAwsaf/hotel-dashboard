@@ -3,9 +3,10 @@
 import Image from "next/image"
 
 import { cn } from "@/lib/utils"
+import { en } from "@/lib/i18n/en"
 import { useLocale } from "@/lib/i18n/provider"
 
-/** The UVTR mark and product name: "UVTR" in ink, the product in cobalt. */
+/** The brand mark and product name: "Signus" in ink, the product in cobalt. */
 export function BrandLockup({
   compact = false,
   small = false,
@@ -38,8 +39,8 @@ export function BrandLockup({
             small ? "line-clamp-2 leading-tight" : "truncate"
           )}
         >
-          {t("brand.mark")}{" "}
-          <span className="font-medium text-primary">{t("brand.product")}</span>
+          {en.brand.mark}{" "}
+          <span className="font-medium text-primary">{en.brand.product}</span>
         </span>
       )}
     </span>

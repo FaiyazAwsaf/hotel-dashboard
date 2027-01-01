@@ -1,8 +1,8 @@
 export const en = {
   brand: {
-    name: "UVTR Hotel ERP Demo",
-    mark: "UVTR",
-    product: "Hotel ERP Demo",
+    name: "Signus Hotel OS",
+    mark: "Signus",
+    product: "Hotel OS",
     tagline: "Hotel operating system",
     vendor: "UVTR InfoTech Ltd.",
     ownedBy: "A product of UVTR InfoTech Ltd.",

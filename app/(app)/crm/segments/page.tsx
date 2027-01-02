@@ -58,7 +58,7 @@ export default function SegmentsPage() {
       <div className="grid min-h-0 flex-1 gap-3 overflow-y-auto px-5 pb-5 lg:grid-cols-[320px_1fr]">
         <Panel title={t("finance.bySegment")}>
           <div className="h-[220px]">
-            <ResponsiveContainer width="100%" height="100%">
+            <ResponsiveContainer width="100%" height="100%" debounce={280}>
               <PieChart>
                 <Pie
                   data={segments}

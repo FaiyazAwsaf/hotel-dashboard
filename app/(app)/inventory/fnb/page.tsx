@@ -128,7 +128,7 @@ export default function FnbPage() {
         <div className="grid gap-3 lg:grid-cols-[1.4fr_1fr]">
           <Panel title={t("inventory.outlets")}>
             <div className="h-[240px] w-full">
-              <ResponsiveContainer width="100%" height="100%">
+              <ResponsiveContainer width="100%" height="100%" debounce={280}>
                 <BarChart
                   data={rows}
                   margin={{ top: 8, right: 8, bottom: 0, left: 0 }}

@@ -108,7 +108,7 @@ export default function RevenuePage() {
 
         <Panel title={t("dashboard.revenueStreams")}>
           <div className="h-[260px] w-full">
-            <ResponsiveContainer width="100%" height="100%">
+            <ResponsiveContainer width="100%" height="100%" debounce={280}>
               <AreaChart
                 data={rows}
                 margin={{ top: 8, right: 8, bottom: 0, left: 0 }}
@@ -151,7 +151,7 @@ export default function RevenuePage() {
         <div className="grid gap-3 lg:grid-cols-2">
           <Panel title={t("finance.byDepartment")} delay={0.05}>
             <div className="h-[200px] w-full">
-              <ResponsiveContainer width="100%" height="100%">
+              <ResponsiveContainer width="100%" height="100%" debounce={280}>
                 <BarChart
                   data={byDepartment}
                   layout="vertical"

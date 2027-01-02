@@ -134,7 +134,7 @@ function ToolResult({ tool }: { tool: ToolCall }) {
 
     return (
       <div className="h-[140px] w-full">
-        <ResponsiveContainer width="100%" height="100%">
+        <ResponsiveContainer width="100%" height="100%" debounce={280}>
           {isOccupancy ? (
             <AreaChart
               data={series}

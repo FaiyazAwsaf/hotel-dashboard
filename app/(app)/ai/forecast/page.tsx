@@ -278,7 +278,7 @@ export default function ForecastPage() {
             subtitle={`${t("ai.confidenceBand")} · ${t("ai.scenario")}: ${t(`ai.${scenario}`)}`}
           >
             <div className="h-[260px] w-full">
-              <ResponsiveContainer width="100%" height="100%">
+              <ResponsiveContainer width="100%" height="100%" debounce={280}>
                 <ComposedChart
                   data={rows}
                   margin={{ top: 8, right: 8, bottom: 0, left: 0 }}
@@ -393,7 +393,7 @@ export default function ForecastPage() {
             delay={0.1}
           >
             <div className="h-[168px] w-full">
-              <ResponsiveContainer width="100%" height="100%">
+              <ResponsiveContainer width="100%" height="100%" debounce={280}>
                 <BarChart
                   data={waterfall}
                   layout="vertical"

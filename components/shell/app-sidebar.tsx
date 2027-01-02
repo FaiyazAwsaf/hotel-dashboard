@@ -29,6 +29,11 @@ import { useUi } from "@/lib/store"
 
 export const SIDEBAR_W = 248
 export const SIDEBAR_W_COLLAPSED = 52
+/** One timing for the sidebar fold and the page that glides with it. */
+export const SIDEBAR_FOLD = {
+  duration: 240,
+  easing: "cubic-bezier(.4,0,.2,1)",
+}
 
 export function AppSidebar() {
   const pathname = usePathname()
@@ -41,6 +46,16 @@ export function AppSidebar() {
   const { resolvedTheme, setTheme } = useTheme()
   const mounted = useMounted()
   const railId = React.useId()
+  const contentRef = React.useRef<HTMLDivElement>(null)
+  const wasCollapsed = React.useRef(collapsed)
+
+  // The new labels or icons fade in as the page glides.
+  React.useLayoutEffect(() => {
+    if (wasCollapsed.current === collapsed) return
+    wasCollapsed.current = collapsed
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    contentRef.current?.animate([{ opacity: 0 }, { opacity: 1 }], SIDEBAR_FOLD)
+  }, [collapsed])
 
   const counts = React.useMemo(
     () => ({
@@ -76,140 +91,156 @@ export function AppSidebar() {
   const isActive = (href: string) =>
     href === "/dashboard" ? pathname === href : pathname === href
 
+  // The rail is a fixed pixel width, so it has to track the interface scale or
+  // long labels clip at the larger sizes.
+  const width = (collapsed ? SIDEBAR_W_COLLAPSED : SIDEBAR_W) * uiScale
+
   return (
-    <motion.aside
-      data-slot="app-sidebar"
-      animate={{
-        // The rail is a fixed pixel width, so it has to track the interface
-        // scale or long labels clip at the larger sizes.
-        width: (collapsed ? SIDEBAR_W_COLLAPSED : SIDEBAR_W) * uiScale,
-      }}
-      transition={{ type: "spring", stiffness: 420, damping: 40 }}
-      className="relative z-30 flex h-svh shrink-0 flex-col border-r border-sidebar-border bg-sidebar"
-    >
-      {/* The toggle lives in this row in both states, so it never moves. The
+    // The placeholder takes the new width in one step, so the page is laid out
+    // once. The page then glides over the sidebar (see the app layout).
+    <div className="relative h-svh shrink-0" style={{ width }}>
+      <aside
+        data-slot="app-sidebar"
+        className="absolute inset-y-0 left-0 overflow-hidden bg-sidebar"
+        // When folding, the background stays wide until the page has covered it.
+        style={{
+          width,
+          transition: `width 0ms linear ${collapsed ? SIDEBAR_FOLD.duration : 0}ms`,
+        }}
+      >
+        {/* The 1px is the page's left edge line. */}
+        <div
+          ref={contentRef}
+          className="flex h-full flex-col"
+          style={{ width: width - 1 }}
+        >
+          {/* The toggle lives in this row in both states, so it never moves. The
           collapsed rail has no room for the brand mark beside it. */}
-      <div
-        className={cn(
-          "flex h-12 shrink-0 items-center justify-between gap-2 px-3.5",
-          collapsed && "justify-center px-0"
-        )}
-      >
-        {collapsed ? null : <BrandLockup small />}
-        <button
-          onClick={toggleSidebar}
-          title={t("shell.toggleSidebar")}
-          className="flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-foreground"
-        >
-          <PanelLeft className="size-3.5" />
-        </button>
-      </div>
-
-      <div className="p-2 pt-0">
-        <TenantSwitcher collapsed={collapsed} />
-      </div>
-
-      <div className="px-2 pb-2">
-        <button
-          onClick={() => setCommandOpen(true)}
-          className={cn(
-            "flex h-[1.875rem] w-full items-center gap-2 rounded-lg border border-sidebar-border bg-card px-2.5 text-[0.78125rem] text-muted-foreground transition-colors hover:bg-sidebar-accent",
-            collapsed && "justify-center px-0"
-          )}
-        >
-          <Search className="size-3.5 shrink-0" />
-          {collapsed ? null : (
-            <>
-              <span className="flex-1 truncate text-left">
-                {t("shell.commandHint")}
-              </span>
-              <kbd className="rounded border border-border bg-muted px-1 text-[0.625rem]">
-                ⌘K
-              </kbd>
-            </>
-          )}
-        </button>
-      </div>
-
-      <ScrollFade className="min-h-0 flex-1 px-2 pb-2" fade={24}>
-        {NAV.map((group, groupIndex) => (
-          <div key={group.id} className="mb-1">
-            {collapsed ? (
-              <div className="mx-auto my-2 h-px w-5 bg-sidebar-border" />
-            ) : (
-              <div
-                className={cn(
-                  "nav-heading",
-                  groupIndex > 0 && "mt-2.5 border-t border-sidebar-border"
-                )}
-              >
-                {t(group.labelKey)}
-              </div>
+          <div
+            className={cn(
+              "flex h-12 shrink-0 items-center justify-between gap-2 px-3.5",
+              collapsed && "justify-center px-0"
             )}
-            <ul className="space-y-px">
-              {group.items.map((item) => (
-                <NavRow
-                  key={item.href}
-                  item={item}
-                  collapsed={collapsed}
-                  railId={railId}
-                  active={isActive}
-                  pathname={pathname}
-                  open={!!open[item.href]}
-                  onToggle={() =>
-                    setOpen((state) => ({
-                      ...state,
-                      [item.href]: !state[item.href],
-                    }))
-                  }
-                  count={item.countOf ? counts[item.countOf] : undefined}
-                  num={num}
-                  t={t}
-                />
-              ))}
-            </ul>
-          </div>
-        ))}
-      </ScrollFade>
-
-      <div
-        className={cn(
-          "flex items-center gap-1 border-t border-sidebar-border p-2",
-          collapsed && "flex-col"
-        )}
-      >
-        <button
-          onClick={() => setLocale(locale === "en" ? "bn" : "en")}
-          title={t("shell.language")}
-          className="flex h-6 items-center gap-1 rounded-md px-1.5 text-[0.6875rem] font-medium text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-foreground"
-        >
-          <span className="tabular-nums">{LOCALE_META[locale].short}</span>
-        </button>
-        <button
-          onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-          title={t("shell.toggleTheme")}
-          className="flex size-6 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-foreground"
-        >
-          {mounted && resolvedTheme === "dark" ? (
-            <Sun className="size-3.5" />
-          ) : (
-            <Moon className="size-3.5" />
-          )}
-        </button>
-        {collapsed ? null : (
-          <a
-            href="https://uvtrinfotech.com/"
-            target="_blank"
-            rel="noreferrer"
-            title={t("brand.ownedBy")}
-            className="ml-auto flex items-center gap-1 rounded-md px-1.5 py-1 text-[0.6875rem] text-muted-foreground/70 transition-colors hover:bg-sidebar-accent hover:text-foreground"
           >
-            {t("brand.vendor")}
-            <ExternalLink className="size-2.5" />
-          </a>
-        )}
-      </div>
-    </motion.aside>
+            {collapsed ? null : <BrandLockup small />}
+            <button
+              onClick={toggleSidebar}
+              title={t("shell.toggleSidebar")}
+              className="flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-foreground"
+            >
+              <PanelLeft className="size-3.5" />
+            </button>
+          </div>
+
+          <div className="p-2 pt-0">
+            <TenantSwitcher collapsed={collapsed} />
+          </div>
+
+          <div className="px-2 pb-2">
+            <button
+              onClick={() => setCommandOpen(true)}
+              className={cn(
+                "flex h-[1.875rem] w-full items-center gap-2 rounded-lg border border-sidebar-border bg-card px-2.5 text-[0.78125rem] text-muted-foreground transition-colors hover:bg-sidebar-accent",
+                collapsed && "justify-center px-0"
+              )}
+            >
+              <Search className="size-3.5 shrink-0" />
+              {collapsed ? null : (
+                <>
+                  <span className="flex-1 truncate text-left">
+                    {t("shell.commandHint")}
+                  </span>
+                  <kbd className="rounded border border-border bg-muted px-1 text-[0.625rem]">
+                    ⌘K
+                  </kbd>
+                </>
+              )}
+            </button>
+          </div>
+
+          <ScrollFade className="min-h-0 flex-1 px-2 pb-2" fade={24}>
+            {NAV.map((group, groupIndex) => (
+              <div key={group.id} className="mb-1">
+                {collapsed ? (
+                  <div className="mx-auto my-2 h-px w-5 bg-sidebar-border" />
+                ) : (
+                  <div
+                    className={cn(
+                      "nav-heading",
+                      groupIndex > 0 && "mt-2.5 border-t border-sidebar-border"
+                    )}
+                  >
+                    {t(group.labelKey)}
+                  </div>
+                )}
+                <ul className="space-y-px">
+                  {group.items.map((item) => (
+                    <NavRow
+                      key={item.href}
+                      item={item}
+                      collapsed={collapsed}
+                      railId={railId}
+                      active={isActive}
+                      pathname={pathname}
+                      open={!!open[item.href]}
+                      onToggle={() =>
+                        setOpen((state) => ({
+                          ...state,
+                          [item.href]: !state[item.href],
+                        }))
+                      }
+                      count={item.countOf ? counts[item.countOf] : undefined}
+                      num={num}
+                      t={t}
+                    />
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </ScrollFade>
+
+          <div
+            className={cn(
+              "flex items-center gap-1 border-t border-sidebar-border p-2",
+              collapsed && "flex-col"
+            )}
+          >
+            <button
+              onClick={() => setLocale(locale === "en" ? "bn" : "en")}
+              title={t("shell.language")}
+              className="flex h-6 items-center gap-1 rounded-md px-1.5 text-[0.6875rem] font-medium text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-foreground"
+            >
+              <span className="tabular-nums">{LOCALE_META[locale].short}</span>
+            </button>
+            <button
+              onClick={() =>
+                setTheme(resolvedTheme === "dark" ? "light" : "dark")
+              }
+              title={t("shell.toggleTheme")}
+              className="flex size-6 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-foreground"
+            >
+              {mounted && resolvedTheme === "dark" ? (
+                <Sun className="size-3.5" />
+              ) : (
+                <Moon className="size-3.5" />
+              )}
+            </button>
+            {collapsed ? null : (
+              <a
+                href="https://uvtrinfotech.com/"
+                target="_blank"
+                rel="noreferrer"
+                title={t("brand.ownedBy")}
+                className="ml-auto flex items-center gap-1 rounded-md px-1.5 py-1 text-[0.6875rem] text-muted-foreground/70 transition-colors hover:bg-sidebar-accent hover:text-foreground"
+              >
+                {t("brand.vendor")}
+                <ExternalLink className="size-2.5" />
+              </a>
+            )}
+          </div>
+        </div>
+      </aside>
+    </div>
   )
 }
 
@@ -264,6 +295,8 @@ function NavRow({
       {highlighted ? (
         <motion.span
           layoutId={railId}
+          // Slide between pages only, not when the sidebar changes width.
+          layoutDependency={pathname}
           transition={{ type: "spring", stiffness: 560, damping: 42 }}
           className="absolute inset-0 rounded-md bg-sidebar-accent"
         />

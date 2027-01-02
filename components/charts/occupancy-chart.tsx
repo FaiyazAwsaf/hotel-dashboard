@@ -53,7 +53,7 @@ export function OccupancyChart({
 
   return (
     <div style={{ height }} className="w-full">
-      <ResponsiveContainer width="100%" height="100%">
+      <ResponsiveContainer width="100%" height="100%" debounce={280}>
         <ComposedChart
           data={rows}
           margin={{ top: 8, right: 8, bottom: 0, left: 0 }}

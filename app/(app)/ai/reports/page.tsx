@@ -390,7 +390,7 @@ export default function ReportStudioPage() {
                   >
                     <div className="grid gap-4 sm:grid-cols-[1fr_200px]">
                       <div className="h-[200px]">
-                        <ResponsiveContainer width="100%" height="100%">
+                        <ResponsiveContainer width="100%" height="100%" debounce={280}>
                           <BarChart
                             data={monthly}
                             margin={{ top: 8, right: 8, bottom: 0, left: 0 }}
@@ -440,7 +440,7 @@ export default function ReportStudioPage() {
                         </ResponsiveContainer>
                       </div>
                       <div className="h-[200px]">
-                        <ResponsiveContainer width="100%" height="100%">
+                        <ResponsiveContainer width="100%" height="100%" debounce={280}>
                           <PieChart>
                             <Pie
                               data={segments}
